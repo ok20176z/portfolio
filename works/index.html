@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Works — Jei An</title>
+<meta name="description" content="Design works by Jei An.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jei An">
+<meta property="og:title" content="Works — Jei An">
+<meta property="og:description" content="Design works by Jei An.">
+<meta property="og:url" content="https://ok20176z.github.io/portfolio/works/">
+<meta property="og:image" content="https://ok20176z.github.io/portfolio/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOVI, a felt-covered robot dog, with a hand reaching toward it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Manrope:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="icon" href="../assets/img/symbol_ink.webp">
+<script src="../js/works.js"></script>
+<script>
+  /* With a single project, Works goes straight to it. With two or more, this page lists them. */
+  if (window.WORKS && WORKS.length === 1) location.replace("../" + WORKS[0].href);
+</script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<div class="curtain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i></div>
+<header class="nav">
+  <a class="nav__name" href="../index.html">Jei An</a>
+  <span class="nav__role">Product designer</span>
+  <nav class="nav__links" aria-label="Main">
+    <a href="../about.html">About</a><a href="index.html" aria-current="page">Works</a><a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main id="main" class="windex">
+  <h1 data-split="chars">Works</h1>
+  <div class="wgrid" id="wgrid"></div>
+  <noscript><p><a href="movi.html">MOVI — Companion robot, 2026</a></p></noscript>
+</main>
+<script>
+  document.getElementById("wgrid").innerHTML = (window.WORKS || []).map(w =>
+    `<a class="wcard" href="../${w.href}" data-cursor="View project"><div class="media" data-reveal><img src="../${w.cover}" alt="${w.title}"></div><p><span>${w.title} <span class="mut">(${w.type})</span></span><span>${w.year}</span></p></a>`).join("");
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

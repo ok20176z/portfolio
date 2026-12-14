@@ -449,3 +449,25 @@ html.is-locked,html.is-locked body{overflow:hidden}
   .walk__stats{grid-template-columns:repeat(3,150px)}
 }
 @media (prefers-reduced-motion:reduce){.walk__card,.walk__pic img,.walk__bar i{transition:none}.walk__end span{animation:none}}
+
+/* ---------- works: the shelf (one book per project, the rest blank) ---------- */
+html.is-shelf,html.is-shelf body{height:100%;overflow:hidden;background:var(--deep)}
+.shelf{--fs:min(44vh,27vw);position:fixed;inset:0;overflow:hidden;background:var(--deep);color:var(--ivory);--line:rgba(242,241,236,.18);--ink-2:rgba(242,241,236,.62)}
+.shelf__word{position:absolute;z-index:1;left:0;right:0;top:calc(46.5vh - var(--fs)*.8);margin:0;text-align:center;font:600 var(--fs)/1 var(--display);letter-spacing:-.045em;white-space:nowrap;pointer-events:none}
+.shelf__note{position:absolute;z-index:3;right:var(--pad);top:52.5vh;text-align:right;transition:opacity .4s}
+.shelf__left{color:var(--ink-2);font-size:13px;line-height:1.5}
+.shelf__note ul{list-style:none;margin:4px 0 0}
+.shelf__note li a{font:500 clamp(18px,1.5vw,24px)/1.3 var(--display);letter-spacing:-.01em}
+.shelf__gl{position:absolute;z-index:2;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.shelf__tags{position:absolute;z-index:4;inset:0;pointer-events:none}
+.shelf__tag{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:.7em;margin:-30px 0 0 6px;padding:6px 10px 7px;background:var(--accent);color:var(--ink);font:600 13px/1 var(--display);border-radius:3px 3px 0 0;pointer-events:auto;opacity:0;transition:opacity .5s;will-change:transform}
+.shelf__tag span{font:500 11px/1 var(--text);opacity:.75}
+.shelf__tag:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.shelf.is-leaving .shelf__note,.shelf.is-leaving .shelf__tags{opacity:0}
+.shelf__plain{position:absolute;z-index:3;right:var(--pad);top:58vh}
+.shelf.no-gl .shelf__gl,.shelf.no-gl .shelf__tags{display:none}
+@media (max-width:760px){
+  .shelf{--fs:31vw}
+  .shelf__word{top:13vh}
+  .shelf__note{top:calc(13vh + 31vw + 1vh);left:var(--pad);text-align:left}
+}

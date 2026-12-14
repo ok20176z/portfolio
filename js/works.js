@@ -1,5 +1,7 @@
 /* Works data. To add a project: add one object to WORKS and create works/<slug>.html.
-   Each project can have several "chapters" shown as cards on the home page. */
+   Each project can have several "chapters" shown as cards on the home page.
+   `book` is the cover of its book on the Works shelf (a 2:3 image, about 1000 x 1500) and `spine` the
+   colour of that book's spine. A project without `book` gets no book; the other books stay blank. */
 window.WORKS = [
   {
     slug: "movi",
@@ -8,6 +10,8 @@ window.WORKS = [
     year: "2026",
     team: "Team of 2",
     cover: "assets/img/s_hero.jpg",
+    book: "assets/img/book_movi.webp",
+    spine: "#F0672A",
     href: "works/movi.html",
     chapters: [
       { title: "MOVI", type: "Companion robot", role: "Product design", anchor: "#product",

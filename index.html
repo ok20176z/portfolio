@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="js" translate="no">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -17,106 +17,81 @@
 <meta property="og:image:alt" content="MOVI, a felt-covered robot dog, with a hand reaching toward it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Manrope:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500&family=Outfit:wght@400;500&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="icon" href="assets/img/symbol_ink.webp">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")</script>
 </head>
-<body data-root="">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="loader" aria-hidden="true"><span>Jei An — Portfolio 2026</span><b>000</b></div>
-<div class="curtain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i></i></div>
-
-<header class="nav">
+<header class="nav"><div class="nav__in">
+  <nav class="nav__l" aria-label="Main"><a href="works/index.html">Works</a><a href="about.html">About</a></nav>
   <a class="nav__name" href="index.html">Jei An</a>
-  <span class="nav__role">Product designer</span>
-  <nav class="nav__links" aria-label="Main">
-    <a href="about.html">About</a><a href="works/index.html">Works</a><a href="#contact">Contact</a>
-  </nav>
-</header>
+  <div class="nav__r"><a href="#contact">Contact</a></div>
+</div></header>
 
 <main id="main">
-  <section class="hero" data-intro aria-label="Intro">
-    <div class="hero__stick">
-      <div class="hero__layer hero__scale">
-        <div class="hero__layer" data-depth=".5"><div class="hero__poster"><img src="assets/img/main_poster.webp" alt="MOVI, a felt robot dog, stepping forward in front of a large letter i" width="1600" height="2000"></div></div>
+  <section class="intro wrap">
+    <p class="lab">Jei An, product designer</p>
+    <h1 class="t1">I design products that move with the people who use them.</h1><p class="ko" lang="ko">사용하는 사람과 함께 움직이는 제품을 디자인합니다.</p>
+    <p class="lead">Second-year Industrial Design student at Dong-A University in Busan, Korea. I take a product from sketch and 3D model to its brand, package and app.</p><p class="ko" lang="ko">부산 동아대학교 산업디자인학과 2학년입니다. 스케치와 3D 모델링부터 브랜드, 패키지, 앱까지 하나의 제품으로 완성합니다.</p>
+    <div class="btns" style="justify-content:center"><a class="btn btn--blue" href="works/movi.html">See MOVI</a><a class="btn" href="about.html">About me</a></div>
+  </section>
+
+  <div class="cover-wrap">
+    <a class="cover" href="works/movi.html" style="display:block;text-decoration:none">
+      <div class="ph"><img src="assets/img/s_concept.jpg" alt="MOVI, a felt robot dog, walking beside a corgi in a bright living room" width="1600" height="1071"></div>
+      <div class="cover__txt">
+        <p class="lab" style="color:#fff;opacity:.85">Selected project, 2026</p>
+        <h2 class="t2">MOVI, a companion robot that gets dogs moving again.</h2><p class="ko" lang="ko">반려견이 다시 움직이게 돕는 컴패니언 로봇, MOVI</p>
+        <div class="btns"><span class="btn btn--on-photo">View project</span></div>
       </div>
-      <h1 class="hero__txt" data-split="words">Designing products that move with the people who use them.</h1>
-      <p class="hero__scroll" data-split="words" data-delay=".3">Scroll down</p>
+    </a>
+  </div>
+
+  <section class="sec wrap" aria-labelledby="h-work">
+    <div class="head-row"><div><h2 class="t2" id="h-work">Inside the project</h2><p class="ko" lang="ko">프로젝트 들여다보기</p></div><a class="lnk" href="works/index.html">All works</a></div>
+    <div class="grid tiles">
+      <a class="tile" href="works/movi.html#concept" data-preview="assets/vid/treat_2.mp4"><div class="ph"><img src="assets/img/movi_34.jpg" alt="MOVI three-quarter view" loading="lazy" width="1600" height="1600"></div><h3 class="tile__name">MOVI</h3><p class="tile__meta">Product design</p><p class="ko" lang="ko">반려견 운동 로봇</p></a>
+      <a class="tile" href="works/movi.html#dock" data-preview="assets/vid/charge_4.mp4"><div class="ph"><img src="assets/img/dock_34.jpg" alt="MOVI charging dock with a felt mat" loading="lazy" width="1600" height="1600"></div><h3 class="tile__name">Charging dock</h3><p class="tile__meta">Product design</p><p class="ko" lang="ko">충전 독</p></a>
+      <a class="tile" href="works/movi.html#brand" data-preview="assets/vid/logo_overview.mp4"><div class="ph"><img src="assets/img/pkg_closed.jpg" alt="MOVI package, closed" loading="lazy" width="1168" height="880"></div><h3 class="tile__name">Brand and package</h3><p class="tile__meta">Naming, logo, package</p><p class="ko" lang="ko">네이밍, 로고, 패키지</p></a>
+      <a class="tile" href="works/movi.html#app"><div class="ph"><img src="assets/img/app_scene.jpg" alt="An owner checking the MOVI app while MOVI rests on its dock" loading="lazy" width="1400" height="788"></div><h3 class="tile__name">MOVI app</h3><p class="tile__meta">Mobile app</p><p class="ko" lang="ko">모바일 앱</p></a>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="grid strip">
-      <p class="c1" data-split="words">Grown in Busan, Korea <span class="mut">designing for everyday life.</span></p>
-      <p class="c2" aria-hidden="true">✱</p>
-      <p class="c3" data-split="words">Currently studying Industrial Design at <span class="lnk">Dong-A University</span></p>
-    </div>
-
-    <div class="words" data-mascot>
-      <div class="mascot" aria-hidden="true"><img src="assets/img/movi_cut.webp" alt=""></div>
-      <p class="words__l" data-split="chars">Korean</p>
-      <p class="words__l" data-split="chars">Product</p>
-      <p class="words__l" data-split="chars">Designer</p>
-      <p class="words__l" data-split="chars">Curious</p>
-      <p class="words__l" data-split="chars">Hands-on</p>
-      <p class="words__l" data-split="chars">Storyteller</p>
-      <p class="words__hint" data-fade>(Click to give MOVI a treat)</p>
-    </div>
-
-    <div class="grid hello">
-      <p class="hello__big" data-split="words">Hello, I care about simple forms, a clear story, and details you can feel by hand.</p>
-      <p class="hello__star" aria-hidden="true">✱</p>
-      <p class="hello__small" data-split="words">Welcome to my portfolio. I am a second-year product design student. I sketch, model in Rhino and Blender, and build the brand and screens around the product.</p>
-      <div class="hello__img media" data-reveal style="aspect-ratio:4/5"><img src="assets/img/cu_ear.jpg" alt="Close-up of MOVI's felt ear and visor" loading="lazy" data-parallax=".08"></div>
-    </div>
-  </section>
-
-  <section class="sec projects" id="works" aria-labelledby="h-works">
-    <div class="grid projects__head"><h2 class="h2" id="h-works" data-split="words">Selected projects</h2></div>
-    <div id="projects-list"></div>
-  </section>
-
-  <section class="banner" aria-label="MOVI">
-    <div class="banner__img"><img src="assets/img/mood.jpg" alt="MOVI and a corgi resting together in warm afternoon light" loading="lazy"></div>
-    <p class="banner__txt"><span class="ghost" aria-hidden="true">Move with you,<br>stay with you.</span><span class="ghost" aria-hidden="true">Move with you,<br>stay with you.</span><span class="solid">Move with you,<br>stay with you.</span></p>
-  </section>
-
-  <section class="sec arch" aria-labelledby="h-arch">
-    <div class="grid arch__head"><h2 class="h2" id="h-arch" data-split="words">Archive</h2><span class="cnt">(7)</span></div>
-    <div class="rows">
-      <div class="row"><button class="grid row__btn" aria-expanded="false" data-cursor="Discover more"><span class="n">1</span><span class="t">Global AI Leaders Lab<em>Training</em></span><span class="y">2026</span><span class="o">Program</span><span class="x">+</span></button>
-        <div class="row__body"><div class="grid"><p>Training program on working with AI tools as a designer.</p><p class="kr">Global AI Leaders Lab 강의 연수 · 2026.03</p></div></div></div>
-      <div class="row"><button class="grid row__btn" aria-expanded="false" data-cursor="Discover more"><span class="n">2</span><span class="t">Winter Blender Workshop<em>3D modeling</em></span><span class="y">2025</span><span class="o">Workshop</span><span class="x">+</span></button>
-        <div class="row__body"><div class="grid"><p>Five days of intensive 3D modeling training in Blender.</p><p class="kr">동계 블렌더(Blender) 워크샵</p></div></div></div>
-      <div class="row"><button class="grid row__btn" aria-expanded="false" data-cursor="Discover more"><span class="n">3</span><span class="t">Global Win-Win Program<em>Study group</em></span><span class="y">2025</span><span class="o">Dong-A University</span><span class="x">+</span></button>
-        <div class="row__body"><div class="grid"><p>A semester-long major study group exchanging knowledge between Fine Arts and Industrial Design.</p><p class="kr">2025-2학기 Global Win-Win Program (전공스터디그룹) · 2025.09–12</p></div></div></div>
-      <div class="row"><button class="grid row__btn" aria-expanded="false" data-cursor="Discover more"><span class="n">4</span><span class="t">Intensive English Program<em>Language</em></span><span class="y">2025</span><span class="o">IMS Academy, Cebu</span><span class="x">+</span></button>
-        <div class="row__body"><div class="grid"><p>Completed a short-term intensive English language program in Cebu, Philippines.</p><p class="kr">단기 어학연수 프로그램 수료 (필리핀) · 2025.06–08</p></div></div></div>
-      <div class="row"><button class="grid row__btn" aria-expanded="false" data-cursor="Discover more"><span class="n">5</span><span class="t">Server &amp; Takeout Coordinator<em>Work</em></span><span class="y">2025</span><span class="o">Kyochon</span><span class="x">+</span></button>
-        <div class="row__body"><div class="grid"><p>Managed packing and delivery operations at a restaurant franchise.</p><p class="kr">요식업 프랜차이즈(교촌치킨) 근무 — 포장 및 배달 운영 관리 · 2025.02–06</p></div></div></div>
-      <div class="row"><button class="grid row__btn" aria-expanded="false" data-cursor="Discover more"><span class="n">6</span><span class="t">Eco-friendly Food Delivery<em>Research</em></span><span class="y">2023</span><span class="o">Research presentation</span><span class="x">+</span></button>
-        <div class="row__body"><div class="grid"><p>Researched and presented “Environmental Impacts of Food Delivery and Sustainable Eco-Friendly Services”.</p><p class="kr">인문사회 연구 발표회 — 배달음식의 환경적 영향과 지속가능한 친환경 배달음식 서비스 · 2023.10</p></div></div></div>
-      <div class="row"><button class="grid row__btn" aria-expanded="false" data-cursor="Discover more"><span class="n">7</span><span class="t">Creative Beauty Art Competition<em>Grand Prize</em></span><span class="y">2021</span><span class="o">Award</span><span class="x">+</span></button>
-        <div class="row__body"><div class="grid"><p>Grand Prize for a mask design on the theme of “Winter”.</p><p class="kr">창작뷰티아트 미용대회 대상 — &lt;겨울&gt;을 주제로 한 가면 디자인 · 2021.11</p></div></div></div>
+  <section class="sec sec--blue">
+    <div class="wrap split">
+      <div class="ph"><img src="assets/img/cu_ear.jpg" alt="Close-up of MOVI's felt ear and visor" loading="lazy" width="816" height="1024"></div>
+      <div class="split__txt">
+        <p class="lab">How I work</p>
+        <h2 class="t2">Simple forms, a clear story, and details you can feel by hand.</h2><p class="ko" lang="ko">단순한 형태, 분명한 이야기, 손끝으로 느껴지는 디테일.</p>
+        <p>I start with quick sketches, build the form in Rhino and Blender, then design the name, package and screens so the whole product tells one story.</p><p class="ko" lang="ko">빠른 스케치로 시작해 Rhino와 Blender로 형태를 만들고, 이름과 패키지, 화면까지 디자인해 제품 전체가 하나의 이야기가 되도록 합니다.</p>
+        <div class="btns"><a class="btn" href="about.html">More about me</a></div>
+      </div>
     </div>
   </section>
 </main>
+<script src="js/motion.js" defer></script>
 
 <footer class="foot" id="contact">
-  <h2 class="foot__big" data-split="chars">Let's make<br>something<br>that moves<span class="dot">.</span></h2>
-  <p class="foot__sub" data-fade>Open to internships and student collaborations.</p>
-  <div class="foot__row">
-    <a class="lnk foot__mail" href="mailto:ok20176z@gmail.com" data-magnet>ok20176z@gmail.com</a>
-    <nav aria-label="Contact"><a class="lnk" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Behance</a><span>•</span><a class="lnk" href="https://www.linkedin.com/in/%EC%A0%9C%EC%9D%B4-%EC%95%88-6724b240a/" target="_blank" rel="noopener">LinkedIn</a><span>•</span><a class="lnk" href="lab/index.html">Lab</a><span>•</span><a class="lnk" href="reel/index.html">Reel</a></nav>
-    <span class="r">© 2026 Jei An</span>
+  <div class="foot__in">
+    <div>
+      <p class="lab">Contact</p>
+      <h2 class="t1">Let's work together.</h2><p class="ko" lang="ko">함께 작업해요.</p>
+      <p style="margin-top:14px;color:var(--blue-3)">Open to internships and student collaborations. I usually reply within a day or two.</p><p class="ko" lang="ko">인턴십과 학생 협업 제안을 환영합니다. 보통 하루 이틀 안에 답장드립니다.</p>
+      <a class="lnk foot__mail" href="mailto:ok20176z@gmail.com">ok20176z@gmail.com</a>
+    </div>
+    <div class="foot__links">
+      <p class="lab">Elsewhere</p>
+      <a class="lnk" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Behance</a>
+      <a class="lnk" href="https://www.linkedin.com/in/%EC%A0%9C%EC%9D%B4-%EC%95%88-6724b240a/" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="lab" style="margin-top:18px">On this site</p>
+      <a class="lnk" href="works/index.html">Works</a>
+      <a class="lnk" href="about.html">About</a>
+    </div>
   </div>
+  <span class="foot__word" aria-hidden="true">Jei An</span>
+  <div class="foot__bottom"><span>© 2026 Jei An</span><span>Industrial Design, Dong-A University, Busan</span></div>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="js/works.js"></script>
-<script src="js/site.js"></script>
 </body>
 </html>

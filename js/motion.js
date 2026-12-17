@@ -1,0 +1,137 @@
+/* The few moving moments on the site. Rule: nothing moves on its own while reading,
+   except a number that counts up once. Everything else answers the visitor.
+   1. [data-viewer]  MOVI angle viewer: drag the image, press a button or use the arrow keys.
+   2. [data-preview] home tiles: hover plays a short silent clip, leaving stops it (mouse only).
+   3. [data-count]   stat numbers count up once when they first come into view. */
+(() => {
+  "use strict";
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- 1. angle viewer ---------- */
+  document.querySelectorAll("[data-viewer]").forEach(v => {
+    const stage = v.querySelector(".viewer__stage");
+    const imgs = [...stage.querySelectorAll("img")];
+    const btns = [...v.querySelectorAll(".viewer__btns button")];
+    const turn = imgs.filter(i => i.dataset.turn !== "no");        /* views reached by dragging */
+    let cur = 0;
+    const show = i => {
+      cur = (i + imgs.length) % imgs.length;
+      imgs.forEach((im, k) => im.classList.toggle("is-on", k === cur));
+      btns.forEach((b, k) => b.setAttribute("aria-pressed", k === cur ? "true" : "false"));
+      stage.setAttribute("aria-label", "MOVI, " + imgs[cur].alt);
+    };
+    btns.forEach((b, k) => b.addEventListener("click", () => show(k)));
+    stage.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+    const step = d => {
+      let t = turn.indexOf(imgs[cur]); if (t < 0) t = 0;
+      show(imgs.indexOf(turn[(t + d + turn.length) % turn.length]));
+    };
+    /* drag: every 70px of horizontal travel turns one view */
+    let x0 = null, moved = 0;
+    stage.addEventListener("pointerdown", e => { x0 = e.clientX; moved = 0; stage.setPointerCapture(e.pointerId); stage.classList.add("is-drag"); });
+    stage.addEventListener("pointermove", e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) >= 70) { step(dx < 0 ? 1 : -1); x0 = e.clientX; moved++; }
+    });
+    const end = () => { x0 = null; stage.classList.remove("is-drag"); };
+    stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+    show(0);
+  });
+
+  /* ---------- 2. hover preview on tiles ---------- */
+  if (FINE && !RM) document.querySelectorAll("[data-preview]").forEach(t => {
+    const ph = t.querySelector(".ph"); let vid = null;
+    t.addEventListener("pointerenter", () => {
+      if (!vid) {
+        vid = document.createElement("video");
+        Object.assign(vid, { muted: true, loop: true, playsInline: true, preload: "auto", src: t.dataset.preview });
+        vid.setAttribute("aria-hidden", "true"); vid.className = "ph__clip"; ph.appendChild(vid);
+      }
+      ph.classList.add("is-playing"); vid.currentTime = 0; vid.play().catch(() => {});
+    });
+    t.addEventListener("pointerleave", () => { if (!vid) return; ph.classList.remove("is-playing"); vid.pause(); });
+  });
+
+  /* ---------- 3. count up once ---------- */
+  const counts = document.querySelectorAll("[data-count]");
+  if (!RM && counts.length && "IntersectionObserver" in window) {
+    const fmt = (el, p) => {
+      const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), v = to * p;
+      if (el.dataset.unit === "hm") { const m = Math.round(v); return Math.floor(m / 60) + "h " + (m % 60) + "m"; }
+      return v.toFixed(dec) + (el.dataset.unit || "");
+    };
+    const run = el => {
+      const final = el.textContent, t0 = performance.now(), D = 1400;
+      el.style.minWidth = el.offsetWidth + "px";
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = p < 1 ? fmt(el, e) : final;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: .6 });
+    counts.forEach(c => io.observe(c));
+  }
+})();
+
+/* 4. [data-tabs] click-to-switch panels: closer-look numbers and app views.
+   Every button with the same data-tab index shows the panel with that data-panel index. */
+(() => {
+  "use strict";
+  document.querySelectorAll("[data-tabs]").forEach(box => {
+    const btns = [...box.querySelectorAll("[data-tab]")];
+    const panels = [...box.querySelectorAll("[data-panel]")];
+    const show = i => {
+      btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === String(i) ? "true" : "false"));
+      panels.forEach(p => { p.hidden = p.dataset.panel !== String(i); });
+    };
+    btns.forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
+    show(0);
+  });
+})();
+
+/* 5. Reveal once: each block rises into place the first time it scrolls into view, then stays.
+   Nothing is tied to the scroll position, nothing loops. Off for reduced motion (no .motion class). */
+(() => {
+  "use strict";
+  if (!document.documentElement.classList.contains("motion")) return;
+  const SEL = [
+    ".intro > *", ".chap-head > *", ".head-row", ".tile", ".split > *", ".step", ".cv > *",
+    ".stats > div", ".duo figure", ".duo--even > *", ".look", ".bleed__txt", ".bleed__pic",
+    ".card", ".story figure", ".film", ".zig figure", ".dockband__txt", ".dockband__pic",
+    ".dockband__row > *", ".brand__wide", ".box > *", ".trio > *", ".apptabs > *", ".specs > *",
+    ".next", ".summary__txt > *", ".summary .viewer", ".game > *", ".cover", ".foot__in > *", ".shelf > li"
+  ].join(",");
+  const els = [...document.querySelectorAll(SEL)];
+  els.forEach(el => {
+    el.classList.add("rv");
+    const sibs = [...el.parentElement.children].filter(c => c.matches(SEL));
+    el.style.setProperty("--d", Math.min(sibs.indexOf(el), 5) * 90 + "ms");
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  els.forEach(el => io.observe(el));
+})();
+
+/* 6. About "How I work" drawings: each line draws itself once when the card first shows. */
+(() => {
+  "use strict";
+  if (!document.documentElement.classList.contains("motion")) return;
+  document.querySelectorAll(".step svg").forEach(svg => {
+    let i = 0;
+    svg.querySelectorAll("path, circle, ellipse, rect").forEach(el => {
+      if (el.closest(".f") && !(el.tagName === "path")) return;   // filled swatches and dots fade in instead
+      if (el.classList.contains("c")) return;                     // dashed guide lines stay as they are
+      el.setAttribute("pathLength", "1");
+      el.classList.add("draw");
+      el.style.setProperty("--i", i++);
+    });
+  });
+})();

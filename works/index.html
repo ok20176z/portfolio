@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="js is-shelf" translate="no">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Works — Jei An</title>
-<meta name="description" content="Works by Jei An, kept as a row of books. Open MOVI, a companion robot for dogs.">
+<meta name="description" content="Works by Jei An. MOVI, a companion robot for dogs, with its charging dock, brand and app.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jei An">
 <meta property="og:title" content="Works — Jei An">
-<meta property="og:description" content="Works by Jei An, kept as a row of books. Open MOVI, a companion robot for dogs.">
+<meta property="og:description" content="Works by Jei An. MOVI, a companion robot for dogs, with its charging dock, brand and app.">
 <meta property="og:url" content="https://ok20176z.github.io/portfolio/works/">
 <meta property="og:image" content="https://ok20176z.github.io/portfolio/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,43 +17,57 @@
 <meta property="og:image:alt" content="MOVI, a felt-covered robot dog, with a hand reaching toward it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Manrope:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500&family=Outfit:wght@400;500&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="icon" href="../assets/img/symbol_ink.webp">
-<script src="../js/works.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")</script>
 </head>
-<body data-root="../">
-<a class="skip" href="#shelf">Skip to content</a>
-<div class="curtain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i></i></div>
-<header class="nav">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav__in">
+  <nav class="nav__l" aria-label="Main"><a href="../works/index.html" aria-current="page">Works</a><a href="../about.html">About</a></nav>
   <a class="nav__name" href="../index.html">Jei An</a>
-  <span class="nav__role">Product designer</span>
-  <nav class="nav__links" aria-label="Main">
-    <a href="../about.html">About</a><a href="index.html" aria-current="page">Works</a><a href="../index.html#contact">Contact</a>
-  </nav>
-</header>
-<main id="shelf" class="shelf">
-  <h1 class="shelf__word">Works</h1>
-  <div class="shelf__note">
-    <p class="shelf__left"></p>
-    <ul id="shelf-list"></ul>
-  </div>
-  <canvas class="shelf__gl" aria-hidden="true"></canvas>
-  <div class="shelf__tags"></div>
-  <noscript><p class="shelf__plain"><a href="movi.html">MOVI, companion robot, 2026</a></p></noscript>
+  <div class="nav__r"><a href="#contact">Contact</a></div>
+</div></header>
+
+<main id="main">
+  <section class="intro wrap">
+    <p class="lab">Works</p>
+    <h1 class="t1">Projects</h1><p class="ko" lang="ko">프로젝트</p>
+    <p class="lead">One full project so far, shown from start to finish. New work is added here as it is finished.</p><p class="ko" lang="ko">지금까지 완성한 프로젝트 하나를 처음부터 끝까지 보여 드립니다. 새 작업은 완성되는 대로 이곳에 더해집니다.</p>
+  </section>
+  <section class="sec sec--tight wrap" aria-label="Project list">
+    <ul class="shelf">
+      <li><a class="item" href="movi.html"><div class="item__pic"><img src="../assets/img/movi_34.jpg" alt="MOVI, three-quarter view" width="1600" height="1600"></div><p class="item__name">MOVI - Companion robot<span class="ko" lang="ko">반려견 컴패니언 로봇</span></p></a></li>
+      <li><a class="item" href="movi.html#dock"><div class="item__pic"><img src="../assets/img/dock_34.jpg" alt="MOVI charging dock" loading="lazy" width="1600" height="1600"></div><p class="item__name">MOVI - Charging dock<span class="ko" lang="ko">충전 독</span></p></a></li>
+      <li><a class="item" href="movi.html#brand"><div class="item__pic item__pic--fill"><img src="../assets/img/pkg_closed.jpg" alt="MOVI package, closed" loading="lazy" width="1168" height="880"></div><p class="item__name">MOVI - Package<span class="ko" lang="ko">패키지</span></p></a></li>
+      <li><a class="item" href="movi.html#app"><div class="item__pic item__pic--fill"><img src="../assets/img/app_icon.jpg" alt="MOVI app icon and home screen" loading="lazy" width="1400" height="870"></div><p class="item__name">MOVI - App<span class="ko" lang="ko">앱</span></p></a></li>
+      <li><div class="item item--soon"><div class="item__pic"><p>Next project in progress</p></div><p class="item__name">Coming soon<span class="ko" lang="ko">다음 프로젝트 준비 중</span></p></div></li>
+      <li><a class="item" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener"><div class="item__pic item__pic--fill"><img src="../assets/img/main_poster.webp" alt="MOVI poster" loading="lazy" width="1600" height="2000"></div><p class="item__name">MOVI on Behance <span class="mut">(opens in a new tab)</span><span class="ko" lang="ko">비핸스에서 전체 보드 보기</span></p></a></li>
+    </ul>
+  </section>
 </main>
-<script>
-  /* plain list of the same books: shown under the wordmark, and the way in when 3D is not available */
-  (function () { var W = window.WORKS || [], n = 32 - W.length;
-    document.getElementById("shelf-list").innerHTML = W.map(function (w) { return '<li><a class="lnk" href="../' + w.href + '">' + w.title + ', ' + w.type.toLowerCase() + ', ' + w.year + '</a></li>'; }).join("");
-    document.querySelector(".shelf__left").textContent = "Every project is a book. Pick one up to open it. " + n + " are still blank."; })();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="../js/site.js"></script>
-<script type="module" src="../js/shelf.js"></script>
+<script src="../js/motion.js" defer></script>
+
+<footer class="foot" id="contact">
+  <div class="foot__in">
+    <div>
+      <p class="lab">Contact</p>
+      <h2 class="t1">Let's work together.</h2><p class="ko" lang="ko">함께 작업해요.</p>
+      <p style="margin-top:14px;color:var(--blue-3)">Open to internships and student collaborations. I usually reply within a day or two.</p><p class="ko" lang="ko">인턴십과 학생 협업 제안을 환영합니다. 보통 하루 이틀 안에 답장드립니다.</p>
+      <a class="lnk foot__mail" href="mailto:ok20176z@gmail.com">ok20176z@gmail.com</a>
+    </div>
+    <div class="foot__links">
+      <p class="lab">Elsewhere</p>
+      <a class="lnk" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Behance</a>
+      <a class="lnk" href="https://www.linkedin.com/in/%EC%A0%9C%EC%9D%B4-%EC%95%88-6724b240a/" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="lab" style="margin-top:18px">On this site</p>
+      <a class="lnk" href="../works/index.html">Works</a>
+      <a class="lnk" href="../about.html">About</a>
+    </div>
+  </div>
+  <span class="foot__word" aria-hidden="true">Jei An</span>
+  <div class="foot__bottom"><span>© 2026 Jei An</span><span>Industrial Design, Dong-A University, Busan</span></div>
+</footer>
 </body>
 </html>

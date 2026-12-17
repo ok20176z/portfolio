@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="js" translate="no">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -17,162 +17,127 @@
 <meta property="og:image:alt" content="MOVI, a felt-covered robot dog, with a hand reaching toward it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Manrope:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500&family=Outfit:wght@400;500&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="icon" href="assets/img/symbol_ink.webp">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")</script>
 </head>
-<body data-root="">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="curtain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i></i></div>
-
-<header class="nav">
+<header class="nav"><div class="nav__in">
+  <nav class="nav__l" aria-label="Main"><a href="works/index.html">Works</a><a href="about.html" aria-current="page">About</a></nav>
   <a class="nav__name" href="index.html">Jei An</a>
-  <span class="nav__role">Product designer</span>
-  <nav class="nav__links" aria-label="Main">
-    <a href="about.html" aria-current="page">About</a><a href="works/index.html">Works</a><a href="#contact">Contact</a>
-  </nav>
-</header>
+  <div class="nav__r"><a href="#contact">Contact</a></div>
+</div></header>
 
 <main id="main">
-  <section class="gate" id="gate" data-name="JEI AN" aria-labelledby="h-gate">
-    <h1 class="sr" id="h-gate">About Jei An</h1>
-    <div class="gate__slots" aria-hidden="true"></div>
-    <p class="gate__hint" aria-hidden="true">J · E · I &nbsp; A · N</p>
-    <div class="gate__stage"></div>
-    <div class="gate__note">
-      <p class="gate__ask">Put my name together<br>to come in.</p>
-      <p class="gate__how">Drag, tap or type the letters</p>
-      <p class="gate__done">Nice to meet you.<br>Scroll down ↓</p>
-    </div>
-    <p class="sr gate__status" role="status" aria-live="polite"></p>
-    <noscript><style>.gate{display:none}</style></noscript>
+  <section class="intro wrap">
+    <p class="lab">About</p>
+    <h1 class="t1">Hi, I'm Jei An.</h1>
+    <p class="lead">I am a second-year student in Industrial Design at Dong-A University in Busan, Korea. I work from sketch to 3D model, then build the brand, package and app around the product so the whole thing tells one story.</p>
+    <p class="ko" lang="ko">부산 동아대학교 산업디자인학과(제품디자인) 2학년 안제이입니다. 스케치에서 3D 모델까지 작업하고, 제품을 중심으로 브랜드와 패키지, 앱을 만들어 하나의 이야기로 완성합니다.</p>
+    <div class="btns" style="justify-content:center"><a class="btn btn--blue" href="mailto:ok20176z@gmail.com">Email me</a><a class="btn" href="works/movi.html">See my work</a></div>
   </section>
 
-  <section class="dark who">
-    <div class="grid strip">
-      <p class="c1" data-split="words">Grown in Busan, Korea.</p>
-      <p class="c2" aria-hidden="true">✱</p>
-      <p class="c3" data-split="words">Product design student, second year.</p>
-    </div>
-    <div class="words" style="cursor:auto">
-      <p class="words__l" data-split="chars">Who is this?</p>
-      <p class="words__l" data-split="chars">A curious</p>
-      <p class="words__l" data-split="chars">Maker</p>
-      <p class="words__l" data-split="chars">From Korea</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="grid facts">
-      <h3 data-fade>About</h3>
-      <div class="v"><p data-split="words">I am Jei An (안제이), a second-year student in Industrial Design at Dong-A University. I work from sketch to 3D model, then build the brand, package and app around the product so the whole thing tells one story.</p></div>
-
-      <div class="proc" id="proc" aria-label="How I work, in four steps">
-        <p class="proc__t" data-fade>How I work</p>
-        <ol class="proc__list">
-          <li class="proc__i" style="--n:0">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
+  <section class="sec sec--tight wrap" aria-labelledby="h-how">
+    <div class="head-row"><div><h2 class="t2" id="h-how">How I work</h2><p class="ko" lang="ko">작업 방식</p></div><p class="mut">Four steps, one story.<span class="ko" lang="ko">네 단계, 하나의 이야기</span></p></div>
+    <ol class="grid steps">
+      <li class="step"><svg viewBox="0 0 200 200" aria-hidden="true">
               <path class="c" d="M100 26V176M34 122H166"/>
-              <path class="d" pathLength="1" d="M62 150C58 110 70 70 100 68C130 70 142 110 138 150Z"/>
-              <path class="d" pathLength="1" style="--k:1" d="M59 147C61 111 67 73 101 65C133 71 141 108 141 151C121 157 80 157 59 147"/>
-              <ellipse class="d" pathLength="1" style="--k:2" cx="100" cy="70" rx="24" ry="7"/>
-              <path class="d" pathLength="1" style="--k:3" d="M119 63C150 40 166 82 140 102"/>
-              <path class="d" pathLength="1" style="--k:4" d="M70 150C84 158 116 158 130 150"/>
-              <g class="proc__pen"><path class="a" d="M148 46L172 22l8 8-24 24-11 3z"/></g>
-            </svg>
-            <p class="proc__n">01</p><h4>Sketch</h4><p class="proc__c">Every form starts as a quick line on paper.</p>
-          </li>
-          <li class="proc__i" style="--n:1">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <circle class="d" pathLength="1" cx="100" cy="100" r="62"/>
-              <ellipse class="d" pathLength="1" style="--k:1" cx="100" cy="68" rx="53" ry="10"/>
-              <ellipse class="d" pathLength="1" style="--k:2" cx="100" cy="100" rx="62" ry="14"/>
-              <ellipse class="d" pathLength="1" style="--k:3" cx="100" cy="132" rx="53" ry="10"/>
-              <g class="proc__lon"><ellipse cx="100" cy="100" rx="62" ry="62"/><ellipse cx="100" cy="100" rx="62" ry="62"/><ellipse cx="100" cy="100" rx="62" ry="62"/></g>
+              <path d="M62 150C58 110 70 70 100 68C130 70 142 110 138 150Z"/>
+              <path d="M59 147C61 111 67 73 101 65C133 71 141 108 141 151C121 157 80 157 59 147"/>
+              <ellipse cx="100" cy="70" rx="24" ry="7"/>
+              <path d="M119 63C150 40 166 82 140 102"/>
+              <path d="M70 150C84 158 116 158 130 150"/>
+              <g><path class="a" d="M148 46L172 22l8 8-24 24-11 3z"/></g>
+            </svg><p class="step__n">Step 1</p><h3>Sketch</h3><p>Every form starts as a quick line on paper.</p><p class="ko" lang="ko">모든 형태는 종이 위의 빠른 선에서 시작합니다.</p></li>
+      <li class="step"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="62"/>
+              <ellipse cx="100" cy="68" rx="53" ry="10"/>
+              <ellipse cx="100" cy="100" rx="62" ry="14"/>
+              <ellipse cx="100" cy="132" rx="53" ry="10"/>
+              
               <g class="f"><path class="a2" d="M24 178h22"/><path d="M24 178v-22M24 178l-12 10"/></g>
-            </svg>
-            <p class="proc__n">02</p><h4>3D model</h4><p class="proc__c">Rhino and Blender turn the line into a body.</p>
-          </li>
-          <li class="proc__i" style="--n:2">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <circle class="d" pathLength="1" cx="66" cy="78" r="30"/>
-              <path class="d" pathLength="1" style="--k:1" d="M66 48v60M40 93l52-30"/>
+            </svg><p class="step__n">Step 2</p><h3>3D model</h3><p>Rhino and Blender turn the line into a body.</p><p class="ko" lang="ko">Rhino와 Blender로 선을 입체로 만듭니다.</p></li>
+      <li class="step"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="66" cy="78" r="30"/>
+              <path d="M66 48v60M40 93l52-30"/>
               <text class="f" x="112" y="100" font-size="52">Aa</text>
               <path class="c" d="M30 128H170"/>
-              <g class="f proc__sw"><rect x="30" y="142" width="32" height="32" rx="4" fill="#16271F"/><rect x="66" y="142" width="32" height="32" rx="4" fill="#E2DBD0"/><rect x="102" y="142" width="32" height="32" rx="4" fill="#F0672A"/><rect x="138" y="142" width="32" height="32" rx="4" fill="none" stroke="currentColor"/></g>
-            </svg>
-            <p class="proc__n">03</p><h4>Brand</h4><p class="proc__c">Name, logo, colour and package around it.</p>
-          </li>
-          <li class="proc__i" style="--n:3">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <rect class="d" pathLength="1" x="60" y="22" width="80" height="156" rx="15"/>
-              <path class="d" pathLength="1" style="--k:1" d="M90 33h20"/>
-              <rect class="d" pathLength="1" style="--k:2" x="70" y="48" width="60" height="50" rx="8"/>
-              <path class="a2 d" pathLength="1" style="--k:3" d="M88 84a14 14 0 1 1 24 0"/>
-              <path class="d" pathLength="1" style="--k:4" d="M70 112h60M70 124h38M70 136h48"/>
+              <g class="f"><rect x="30" y="142" width="32" height="32" rx="4" fill="#060DAA"/><rect x="66" y="142" width="32" height="32" rx="4" fill="#E2DBD0"/><rect x="102" y="142" width="32" height="32" rx="4" fill="#C3C6F7"/><rect x="138" y="142" width="32" height="32" rx="4" fill="none" stroke="currentColor"/></g>
+            </svg><p class="step__n">Step 3</p><h3>Brand</h3><p>Name, logo, colour and package around it.</p><p class="ko" lang="ko">이름, 로고, 색, 패키지를 제품에 입힙니다.</p></li>
+      <li class="step"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <rect x="60" y="22" width="80" height="156" rx="15"/>
+              <path d="M90 33h20"/>
+              <rect x="70" y="48" width="60" height="50" rx="8"/>
+              <path class="a2" d="M88 84a14 14 0 1 1 24 0"/>
+              <path d="M70 112h60M70 124h38M70 136h48"/>
               <g class="f"><circle cx="82" cy="160" r="3"/><circle cx="100" cy="160" r="3" class="a"/><circle cx="118" cy="160" r="3"/></g>
-            </svg>
-            <p class="proc__n">04</p><h4>App</h4><p class="proc__c">Screens that finish the story of the product.</p>
-          </li>
-        </ol>
-      </div>
+            </svg><p class="step__n">Step 4</p><h3>App</h3><p>Screens that finish the story of the product.</p><p class="ko" lang="ko">제품의 이야기를 마무리하는 화면들.</p></li>
+    </ol>
+  </section>
 
-      <h3 data-fade>Education</h3>
-      <div class="v"><ul class="rows">
-        <li><span>Now</span><span>Dong-A University, Busan — Bachelor of Design in Industrial Design (Product design), 2nd year<br><span class="mut">동아대학교 산업디자인학과 재학</span></span></li>
-        <li><span>Before</span><span>Busan Girls' High School — graduated<br><span class="mut">부산여자고등학교 졸업</span></span></li>
+  <section class="sec sec--tight wrap" aria-label="Résumé">
+    <div class="cv">
+      <div><h2>Education</h2><ul>
+        <li><span>Now</span><span>Dong-A University, Busan. Bachelor of Design in Industrial Design (Product design), 2nd year<span class="kr" lang="ko">동아대학교 산업디자인학과 재학</span></span></li>
+        <li><span>Before</span><span>Busan Girls' High School, graduated<span class="kr" lang="ko">부산여자고등학교 졸업</span></span></li>
       </ul></div>
-
-      <h3 data-fade>Experience</h3>
-      <div class="v"><ul class="rows">
-        <li><span>2026</span><span>Global AI Leaders Lab — training program</span></li>
-        <li><span>2025</span><span>Winter Blender Workshop — intensive 3D modeling training</span></li>
-        <li><span>2025</span><span>Global Win-Win Program — major study group, Fine Arts &amp; Industrial Design</span></li>
-        <li><span>2025</span><span>Intensive English Language Program — IMS Academy, Cebu, Philippines</span></li>
-        <li><span>2025</span><span>Kyochon — Server &amp; Takeout Coordinator</span></li>
-        <li><span>2023</span><span>Research &amp; presentation — Environmental Impacts of Food Delivery and Sustainable Eco-Friendly Services</span></li>
-        <li><span>2021</span><span>Grand Prize — Creative Beauty Art Competition (mask design, theme “Winter”)</span></li>
+      <div><h2>Experience</h2><ul>
+        <li><span>2026</span><span>Global AI Leaders Lab, training program<span class="kr" lang="ko">글로벌 AI 리더스 랩 교육 과정</span></span></li>
+        <li><span>2025</span><span>Winter Blender Workshop, intensive 3D modeling training<span class="kr" lang="ko">겨울 블렌더 워크숍, 3D 모델링 집중 교육</span></span></li>
+        <li><span>2025</span><span>Global Win-Win Program, major study group with Fine Arts and Industrial Design<span class="kr" lang="ko">미술학과·산업디자인학과 전공 스터디</span></span></li>
+        <li><span>2025</span><span>Intensive English Language Program, IMS Academy, Cebu, Philippines<span class="kr" lang="ko">필리핀 세부 IMS 아카데미 집중 영어 연수</span></span></li>
+        <li><span>2025</span><span>Kyochon, server and takeout coordinator<span class="kr" lang="ko">교촌치킨 홀 서빙·포장 담당</span></span></li>
+        <li><span>2023</span><span>Research presentation: Environmental Impacts of Food Delivery and Sustainable Eco-Friendly Services<span class="kr" lang="ko">연구 발표: 음식 배달의 환경 영향과 지속 가능한 친환경 서비스</span></span></li>
+        <li><span>2021</span><span>Grand Prize, Creative Beauty Art Competition (mask design on the theme “Winter”)<span class="kr" lang="ko">창의 뷰티아트 대회 대상 (‘겨울’ 주제 마스크 디자인)</span></span></li>
+      </ul></div>
+      <div><h2>Skills</h2><ul>
+        <li><span>Design</span><span>Illustrator, Photoshop, Figma</span></li>
+        <li><span>3D</span><span>Rhino, Blender</span></li>
+        <li><span>AI tools</span><span>Google Gemini, ChatGPT, Claude, Freepik, Suno AI</span></li>
+      </ul></div>
+      <div><h2>Languages</h2><ul>
+        <li><span>Korean</span><span>Native<span class="kr" lang="ko">한국어, 모국어</span></span></li>
+        <li><span>English</span><span>Intermediate<span class="kr" lang="ko">영어, 중급</span></span></li>
       </ul></div>
     </div>
   </section>
 
-  <section class="dark" aria-labelledby="h-skills" style="padding:7vw 0">
-    <div class="grid" style="padding-bottom:3vw"><h2 class="h2" id="h-skills" data-split="words" style="grid-column:1/8">Skills</h2></div>
-    <div class="marq" aria-hidden="true"><div class="marq__in"><span>Illustrator</span><i>✱</i><span>Photoshop</span><i>✱</i><span>Figma</span><i>✱</i></div></div>
-    <div class="marq" aria-hidden="true"><div class="marq__in"><span>Rhino</span><i>✱</i><span>Blender</span><i>✱</i><span>3D modeling</span><i>✱</i></div></div>
-    <div class="grid facts" style="padding-bottom:0;padding-top:5vw;row-gap:4vw">
-      <h3>Software</h3><div class="v"><p>Illustrator, Photoshop, Figma</p></div>
-      <h3>3D modeling</h3><div class="v"><p>Rhino, Blender</p></div>
-      <h3>AI tools</h3><div class="v"><p>Google Gemini, ChatGPT, Claude, Freepik, Suno AI</p></div>
-      <h3>Languages</h3><div class="v"><p>Korean (native), English (intermediate)</p></div>
+  <section class="sec sec--blue" aria-labelledby="h-game">
+    <div class="wrap game" id="game" data-name="JEI AN">
+      <p class="lab">A small game, if you like</p>
+      <h2 class="t2" id="h-game">Put my name back together.</h2><p class="ko" lang="ko">제 이름을 다시 맞춰 주세요.</p>
+      <p class="mut" style="margin-top:12px">Tap the letters in order. Nothing is hidden behind it.</p><p class="ko" lang="ko">글자를 순서대로 눌러 보세요. 뒤에 숨겨진 건 없어요.</p>
+      <div class="game__slots" aria-hidden="true"></div>
+      <div class="game__letters" role="group" aria-label="Letters"></div>
+      <p class="game__msg" role="status" aria-live="polite"></p>
+      <button class="game__reset" type="button">Shuffle again</button>
     </div>
   </section>
-
-  <a class="next sec" href="works/movi.html" data-cursor="View project"><small>Selected project</small><b data-split="chars">MOVI</b></a>
 </main>
+<script src="js/motion.js" defer></script>
+<script src="js/namegame.js" defer></script>
 
 <footer class="foot" id="contact">
-  <h2 class="foot__big" data-split="chars">Let's make<br>something<br>that moves<span class="dot">.</span></h2>
-  <p class="foot__sub" data-fade>Open to internships and student collaborations.</p>
-  <div class="foot__row">
-    <a class="lnk foot__mail" href="mailto:ok20176z@gmail.com" data-magnet>ok20176z@gmail.com</a>
-    <nav aria-label="Contact"><a class="lnk" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Behance</a><span>•</span><a class="lnk" href="https://www.linkedin.com/in/%EC%A0%9C%EC%9D%B4-%EC%95%88-6724b240a/" target="_blank" rel="noopener">LinkedIn</a><span>•</span><a class="lnk" href="lab/index.html">Lab</a><span>•</span><a class="lnk" href="reel/index.html">Reel</a></nav>
-    <span class="r">© 2026 Jei An</span>
+  <div class="foot__in">
+    <div>
+      <p class="lab">Contact</p>
+      <h2 class="t1">Let's work together.</h2><p class="ko" lang="ko">함께 작업해요.</p>
+      <p style="margin-top:14px;color:var(--blue-3)">Open to internships and student collaborations. I usually reply within a day or two.</p><p class="ko" lang="ko">인턴십과 학생 협업 제안을 환영합니다. 보통 하루 이틀 안에 답장드립니다.</p>
+      <a class="lnk foot__mail" href="mailto:ok20176z@gmail.com">ok20176z@gmail.com</a>
+    </div>
+    <div class="foot__links">
+      <p class="lab">Elsewhere</p>
+      <a class="lnk" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Behance</a>
+      <a class="lnk" href="https://www.linkedin.com/in/%EC%A0%9C%EC%9D%B4-%EC%95%88-6724b240a/" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="lab" style="margin-top:18px">On this site</p>
+      <a class="lnk" href="works/index.html">Works</a>
+      <a class="lnk" href="about.html">About</a>
+    </div>
   </div>
+  <span class="foot__word" aria-hidden="true">Jei An</span>
+  <div class="foot__bottom"><span>© 2026 Jei An</span><span>Industrial Design, Dong-A University, Busan</span></div>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script>
-/* How I work: draw the four figures when they scroll in; hovering a card draws it again */
-(() => { const p = document.getElementById("proc"); if (!p) return;
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { p.classList.add("is-in"); o.disconnect(); } }, { threshold: .3 }).observe(p);
-  p.querySelectorAll(".proc__i").forEach(i => i.addEventListener("pointerenter", () => { if (!p.classList.contains("is-in")) return; i.classList.add("is-re"); void i.getBoundingClientRect(); requestAnimationFrame(() => i.classList.remove("is-re")); }));
-})();
-</script>
-<script src="js/namegate.js"></script>
-<script src="js/site.js"></script>
 </body>
 </html>

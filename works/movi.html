@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="js" translate="no">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -17,232 +17,271 @@
 <meta property="og:image:alt" content="MOVI, a felt-covered robot dog, with a hand reaching toward it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Manrope:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500&family=Outfit:wght@400;500&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="icon" href="../assets/img/symbol_ink.webp">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")</script>
 </head>
-<body data-root="../">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="curtain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i></i></div>
-
-<header class="nav">
+<header class="nav"><div class="nav__in">
+  <nav class="nav__l" aria-label="Main"><a href="../works/index.html" aria-current="page">Works</a><a href="../about.html">About</a></nav>
   <a class="nav__name" href="../index.html">Jei An</a>
-  <span class="nav__role">Product designer</span>
-  <nav class="nav__links" aria-label="Main">
-    <a href="../about.html">About</a><a href="index.html" aria-current="page">Works</a><a href="#contact">Contact</a>
-  </nav>
-</header>
+  <div class="nav__r"><a href="#contact">Contact</a></div>
+</div></header>
 
 <main id="main">
-  <section class="sec case-hero" data-intro>
-    <h1 data-split="chars">movi</h1>
-  </section>
-  <section class="sec">
-    <dl class="grid case-meta">
-      <div data-fade><dt>Project</dt><dd>Companion robot for dogs and their owners</dd></div>
-      <div data-fade><dt>Year</dt><dd>2026 · Product Communication Design</dd></div>
-      <div data-fade><dt>Scope</dt><dd>Product · Charging dock · Brand · Package · App</dd></div>
-    </dl>
-    <div class="full full--poster"><div class="media" data-reveal><img src="../assets/img/main_poster.webp" alt="MOVI poster: the felt robot dog stepping forward in front of a large letter i, with the movi logo and the line Joy in every step. A healthier routine." width="1600" height="2000"></div></div>
+  <!-- 1. Hero: one full-bleed scene, text top-left (B&O product hero) -->
+  <section class="hero" aria-labelledby="h-movi">
+    <img src="../assets/img/mood.jpg" alt="MOVI and a corgi resting together in warm afternoon light" width="1280" height="720">
+    <div class="hero__txt">
+      <p class="lab">MOVI · Companion robot for dogs</p>
+      <h1 class="t1" id="h-movi">The joy of following becomes a healthy routine.</h1><p class="ko" lang="ko">따라가는 즐거움이 건강한 습관이 됩니다.</p>
+    </div>
   </section>
 
-    <section class="walk" id="walk" aria-label="Walk-through: MOVI walks past nine frames of the project">
-    <div class="walk__pin">
-      <div class="walk__sky">
-        <div class="walk__far" aria-hidden="true"><span>product</span><span>dock</span><span>brand</span><span>package</span><span>app</span></div>
-        <p class="walk__lab"><span>00</span><span>Walk-through</span></p>
-        <p class="walk__count" aria-hidden="true"><b>01</b><span>/ 09</span></p>
-        <div class="walk__movi" aria-hidden="true"><div class="walk__bob">
-          <img class="is-front" src="../assets/img/walk_front.webp" alt="" width="1011" height="1000">
-          <img class="is-34" src="../assets/img/walk_34.webp" alt="" width="1212" height="1000">
-          <img class="is-side" src="../assets/img/walk_side.webp" alt="" width="1278" height="1000">
-        </div></div>
+  <!-- 2. Product summary: angle viewer left, facts right (B&O summary band) -->
+  <section class="summary sec--tile" aria-label="Project overview">
+    <div class="wrap summary__in">
+      <div class="viewer" data-viewer>
+        <div class="viewer__stage ph" tabindex="0" role="img" aria-roledescription="Angle viewer" aria-label="MOVI">
+          <img src="../assets/img/movi_34.jpg" alt="three-quarter view" width="1600" height="1600">
+          <img src="../assets/img/movi_front.jpg" alt="front view" loading="lazy" width="1600" height="1600">
+          <img src="../assets/img/movi_side.jpg" alt="side view" loading="lazy" width="1600" height="1600">
+          <img src="../assets/img/movi_back.jpg" alt="back view" loading="lazy" width="1600" height="1600">
+          <img src="../assets/img/movi_top.jpg" alt="top view" loading="lazy" width="1600" height="1600" data-turn="no">
+        </div>
+        <div class="viewer__btns" role="group" aria-label="Choose a view">
+          <button type="button">3/4</button><button type="button">Front</button><button type="button">Side</button><button type="button">Back</button><button type="button">Top</button>
+        </div>
+        <p class="viewer__hint mut">Drag the picture sideways or press a view.</p>
       </div>
-      <div class="walk__ground">
-        <div class="walk__prog" aria-hidden="true"><i></i></div>
-        <div class="walk__track"></div>
-        <div class="walk__marq" aria-hidden="true"><span>Product <i>✱</i> Dock <i>✱</i> Brand <i>✱</i> Package <i>✱</i> App <i>✱</i> Product <i>✱</i> Dock <i>✱</i> Brand <i>✱</i> Package <i>✱</i> App <i>✱</i> Product <i>✱</i> Dock <i>✱</i> Brand <i>✱</i> Package <i>✱</i> App <i>✱</i> Product <i>✱</i> Dock <i>✱</i> Brand <i>✱</i> Package <i>✱</i> App <i>✱</i> </span></div>
+      <div class="summary__txt">
+        <p class="lab">Project overview</p>
+        <h2 class="t2">MOVI</h2>
+        <p class="summary__lead">A self-driving exercise robot for overweight dogs. It reads the dog's walking pace and response, then adjusts intensity, rest and routine by itself, so the dog keeps moving even when the owner is away.</p>
+        <p class="kr-text" lang="ko">과체중 반려견의 보행 속도와 활동 반응에 맞춰 운동 강도와 휴식, 체중별 운동 루틴을 자동 조절하는 맞춤형 자율주행 운동관리 로봇입니다.</p>
+        <dl class="facts">
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Course</dt><dd>Product Communication Design</dd></div>
+          <div><dt>Team</dt><dd>Team of 2</dd></div>
+          <div><dt>Scope</dt><dd>Product, charging dock, brand, package, app</dd></div>
+        </dl>
+        <div class="btns"><a class="btn btn--blue" href="#film">Watch the film</a><a class="btn" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Open on Behance</a></div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="overview">
-    <div class="grid chap">
-      <span class="no">01</span><span class="lab">Overview</span>
-      <h2 data-split="words">The joy of following becomes a healthy routine.</h2>
-      <p class="en" data-fade>MOVI is a self-driving exercise robot for overweight dogs. It reads the dog's walking pace and response, then adjusts intensity, rest and routine by itself, so the dog keeps moving even when the owner is away.</p>
-      <p class="kr" data-fade>과체중 반려견의 보행 속도와 활동 반응에 맞춰 운동 강도와 휴식, 체중별 운동 루틴을 자동 조절하는 맞춤형 자율주행 운동관리 로봇입니다.</p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#background">Background</a><a href="#look">Closer look</a><a href="#concept">Concept</a><a href="#scene">Use scene</a><a href="#dock">Charging dock</a><a href="#brand">Brand and package</a><a href="#app">App</a><a href="#specs">Specs</a>
+  </nav>
+
+  <!-- 3. Problem: quiet text block, two photos, then the blue numbers band -->
+  <section class="sec wrap" id="background">
+    <div class="chap-head"><p class="lab">Background</p><h2 class="t2">Dogs that are losing their movement.</h2><p>Extra weight lowers stamina and loads the joints, so a dog tires quickly and stops wanting to move. With nothing at home that keeps its interest, the owner has to play and lead every time.</p><p class="kr-text" lang="ko">반려동물의 과체중은 체력이 떨어지고 관절 부담이 커져 스스로 움직이려는 의욕도 낮아집니다. 흥미를 지속적으로 자극하는 수단이 부족해 결국 반려인이 계속 움직임을 유도해야 합니다.</p></div>
+    <div class="duo">
+      <figure><div class="ph"><img src="../assets/img/prob_alone.jpg" alt="A dog lying alone by the door" loading="lazy" width="1024" height="672"></div><figcaption>Alone at home, with nothing to move for.<span class="ko" lang="ko">움직일 이유 없이 혼자 있는 집.</span></figcaption></figure>
+      <figure class="duo__low"><div class="ph"><img src="../assets/img/prob_over.jpg" alt="An overweight corgi panting on a walk" loading="lazy" width="1024" height="672"></div><figcaption>Extra weight makes every walk harder.<span class="ko" lang="ko">늘어난 체중이 산책을 더 힘들게 합니다.</span></figcaption></figure>
     </div>
   </section>
-
-  <section class="sec" id="background">
-    <div class="grid chap">
-      <span class="no">02</span><span class="lab">Background</span>
-      <h2 data-split="words">Dogs that are losing their movement.</h2>
-      <p class="en" data-fade>Extra weight lowers stamina and loads the joints, so a dog tires quickly and stops wanting to move. With nothing at home that keeps its interest, the owner has to play and lead every time.</p>
-      <p class="kr" data-fade>반려동물의 과체중은 체력이 떨어지고 관절 부담이 커져 스스로 움직이려는 의욕도 낮아집니다. 흥미를 지속적으로 자극하는 수단이 부족해 결국 반려인이 계속 움직임을 유도해야 합니다.</p>
-    </div>
-    <div class="grid g">
-      <div class="media" data-reveal><img src="../assets/img/prob_alone.jpg" alt="A dog lying alone by the door" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/prob_over.jpg" alt="An overweight corgi panting on a walk" loading="lazy"></div>
-    </div>
-    <div class="grid stats">
-      <div data-fade><b>15.3%</b><p>Share of observed time a single dog at home alone spent physically active.</p></div>
-      <div data-fade><b>5h 40m</b><p>Average time per day a dog is left indoors without its owner.</p></div>
-      <div data-fade><b>56%</b><p>Pets at risk of being overweight from lack of movement, according to the Association for Pet Obesity Prevention.</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="product">
-    <div class="grid chap">
-      <span class="no">03</span><span class="lab">Concept</span>
-      <h2 data-split="words">Companion, Follow, Reward.</h2>
-      <p class="en" data-fade>Lasting movement does not come from forced exercise. It comes from a full instinct cycle: explore by scent, chase with the body, and earn a reward. MOVI is a friendly partner the dog wants to follow.</p>
-      <p class="kr" data-fade>지속 가능한 움직임은 탐색(후각) – 추적(신체) – 성취(보상)로 이어지는 본능 사이클에서 자발적으로 발생합니다. 친근한 운동 파트너, 따라가고 싶은 움직임, 행동 보상.</p>
-    </div>
-    <div class="grid g">
-      <div class="media c12" data-reveal><video muted loop playsinline preload="none" poster="../assets/img/s_treat.jpg" data-src="../assets/vid/treat_2.mp4" aria-label="MOVI leading a corgi across the room"></video></div>
-      <div class="media c4 contain" data-reveal><img src="../assets/img/movi_front.jpg" alt="MOVI front view" loading="lazy"></div>
-      <div class="media c4 contain" data-reveal><img src="../assets/img/movi_side.jpg" alt="MOVI side view" loading="lazy"></div>
-      <div class="media c4 contain" data-reveal><img src="../assets/img/movi_back.jpg" alt="MOVI back view" loading="lazy"></div>
-      <div class="media c8 contain" data-reveal><img src="../assets/img/movi_34.jpg" alt="MOVI three-quarter view" loading="lazy"></div>
-      <div class="media c4 contain" data-reveal><img src="../assets/img/movi_top.jpg" alt="MOVI top view" loading="lazy"></div>
-    </div>
-    <div class="grid chap" style="padding-top:5vw">
-      <span class="no"></span><span class="lab">Material</span>
-      <h2 data-split="words">Soft neutral, warm minimalism.</h2>
-      <p class="en" data-fade>A soft outer skin over a solid inner structure makes MOVI feel friendly and work reliably.</p>
-      <p class="kr" data-fade>부드러운 외장과 견고한 내부 구조를 결합해 친근함과 기능성을 동시에 확보했습니다.</p>
-    </div>
-    <div class="grid g">
-      <div class="media c3" data-reveal><img src="../assets/img/cu_ear.jpg" alt="Felt ear and visor close-up" loading="lazy"></div>
-      <div class="media c3" data-reveal><img src="../assets/img/cu_leg.jpg" alt="Leg joint close-up" loading="lazy"></div>
-      <div class="media c3" data-reveal><img src="../assets/img/cu_tail.jpg" alt="Tail close-up" loading="lazy"></div>
-      <div class="media c3" data-reveal><img src="../assets/img/cu_belly.jpg" alt="Charging contact on the belly" loading="lazy"></div>
-    </div>
-    <ul class="grid feat">
-      <li data-fade><span>01</span><span>Body · Head · Tail</span><span>Polyester fabric</span></li>
-      <li data-fade><span>02</span><span>Legs · Paws</span><span>Matte ABS plastic</span></li>
-      <li data-fade><span>03</span><span>Joints · Neck</span><span>ABS plastic and metal</span></li>
-      <li data-fade><span>04</span><span>Face visor</span><span>Glossy black PC</span></li>
-      <li data-fade><span>05</span><span>Inside</span><span>Plastic frame and EVA foam</span></li>
-    </ul>
-  </section>
-
-  <section class="sec" id="scene">
-    <div class="grid chap">
-      <span class="no">04</span><span class="lab">Use scene</span>
-      <h2 data-split="words">Call, follow, finish, reward.</h2>
-      <p class="en" data-fade>MOVI calls the dog, leads it at a pace it can keep, and ends each session with a treat. The program adapts in five steps as the dog gets fitter.</p>
-      <p class="kr" data-fade>MOVI가 반려견을 부르고, 따라올 수 있는 속도로 이끌고, 간식 보상으로 마무리합니다. 5단계 프로그램이 반려견의 상태에 맞춰 조절됩니다.</p>
-    </div>
-    <div class="grid g">
-      <div class="media c12" data-reveal style="aspect-ratio:1600/350"><img src="../assets/img/s_call.jpg" alt="MOVI calling a corgi from across the living room" loading="lazy"></div>
-      <div class="media c12" data-reveal style="aspect-ratio:1600/358"><img src="../assets/img/s_follow.jpg" alt="The corgi following MOVI" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/s_treat.jpg" alt="MOVI dropping treats for the corgi" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/s_detect.jpg" alt="MOVI sensing the corgi's position" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/s_voice.jpg" alt="MOVI responding in the living room" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/s_smart.jpg" alt="Hand pressing the control on MOVI's back" loading="lazy"></div>
-    </div>
-    <div class="grid g">
-      <div class="media c12" data-reveal><video controls playsinline preload="none" poster="../assets/img/mood.jpg" src="../assets/vid/treat_full.mp4" aria-label="MOVI treat story film"></video></div>
-      <p class="cap">Film — MOVI treat story, 30s</p>
-    </div>
-  </section>
-
-  <section class="sec" id="dock">
-    <div class="grid chap">
-      <span class="no">05</span><span class="lab">Charging dock</span>
-      <h2 data-split="words">Rest here, move again.</h2>
-      <p class="en" data-fade>When the battery runs low, MOVI returns to the dock by itself and lies down on the felt mat. A single contact in the centre starts charging.</p>
-      <p class="kr" data-fade>배터리가 부족하면 MOVI가 스스로 독으로 돌아와 펠트 매트 위에 눕습니다. 중앙의 접점 하나로 충전이 시작됩니다.</p>
-    </div>
-    <div class="grid g">
-      <div class="media c12" data-reveal><video muted loop playsinline preload="none" poster="../assets/img/dock_movi_lying.jpg" data-src="../assets/vid/charge_4.mp4" aria-label="MOVI returning to its dock"></video></div>
-      <div class="media c6s contain" data-reveal><img src="../assets/img/dock_34.jpg" alt="Charging dock three-quarter view" loading="lazy"></div>
-      <div class="media c6s contain" data-reveal><img src="../assets/img/dock_movi.jpg" alt="MOVI lying on the dock" loading="lazy"></div>
-      <div class="media c4 contain" data-reveal><img src="../assets/img/dock_top.jpg" alt="Dock top view" loading="lazy"></div>
-      <div class="media c4 contain" data-reveal><img src="../assets/img/dock_cable.jpg" alt="Dock back with power cable" loading="lazy"></div>
-      <div class="media c4 contain" data-reveal><img src="../assets/img/dock_port.jpg" alt="Power inlet close-up" loading="lazy"></div>
-    </div>
-    <ul class="grid feat">
-      <li data-fade><span>01</span><span>Felt mat</span><span>A soft place for MOVI to lie down</span></li>
-      <li data-fade><span>02</span><span>Guide sensor</span><span>The back wall guides MOVI to the centre of the mat</span></li>
-      <li data-fade><span>03</span><span>Centre contact</span><span>One contact under the belly starts charging</span></li>
-      <li data-fade><span>04</span><span>Power</span><span>Figure-8 inlet on the back for the cable</span></li>
-    </ul>
-  </section>
-
-  <section class="sec dark" id="brand">
-    <div class="grid chap">
-      <span class="no">06</span><span class="lab">Brand</span>
-      <h2 data-split="words">Move + Buddy = MOVI.</h2>
-      <p class="en" data-fade>The name joins Move and Buddy: a friendly exercise partner that draws out a dog's own movement. The logo, colour and package follow the product's soft, calm form.</p>
-      <p class="kr" data-fade>움직임을 뜻하는 Move와 친구를 의미하는 Buddy를 결합한 이름으로, 반려견의 자발적인 움직임을 이끄는 친근한 운동 파트너라는 의미를 담았습니다.</p>
-    </div>
-    <div class="grid g">
-      <div class="media c12" data-reveal><video muted loop playsinline preload="none" poster="../assets/img/logo_still.jpg" data-src="../assets/vid/logo_overview.mp4" aria-label="MOVI logo motion"></video></div>
-      <div class="media" data-reveal style="aspect-ratio:1400/574"><video muted loop playsinline preload="none" poster="../assets/img/logo_build_still.jpg" data-src="../assets/vid/logo_build.mp4" aria-label="MOVI logo construction"></video></div>
-      <div class="media" data-reveal style="aspect-ratio:1400/574"><video muted loop playsinline preload="none" data-src="../assets/vid/symbol_follow.mp4" aria-label="MOVI symbol motion"></video></div>
-    </div>
-    <div class="grid chap" style="padding-top:5vw">
-      <span class="no"></span><span class="lab">Package</span>
-      <h2 data-split="words">Opened like meeting a new friend.</h2>
-      <p class="en" data-fade>MOVI rests inside the box on its dock, with the cable and guide beside it.</p>
-      <p class="kr" data-fade>박스를 열면 MOVI가 독 위에 누운 모습으로 케이블, 가이드와 함께 담겨 있습니다.</p>
-    </div>
-    <div class="grid g" style="padding-bottom:8vw">
-      <div class="media" data-reveal><img src="../assets/img/pkg_closed.jpg" alt="MOVI package, closed" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/pkg_open.jpg" alt="MOVI package, open" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/pkg_unbox.jpg" alt="Top view of the open package" loading="lazy"></div>
-      <div class="media" data-reveal><img src="../assets/img/pkg_scene.jpg" alt="Unboxed MOVI at home" loading="lazy"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="app">
-    <div class="grid chap">
-      <span class="no">07</span><span class="lab">MOVI App</span>
-      <h2 data-split="words">MOVI, connected to the owner.</h2>
-      <p class="en" data-fade>The app keeps the owner close while they are away: this morning's body scan, the program running now, weight change over the weeks, the battery on the dock and the photos MOVI took along the way.</p>
-      <p class="kr" data-fade>보호자가 집을 비운 사이에도 MOVI 앱으로 반려견의 하루를 함께합니다.</p>
-    </div>
-    <div class="grid g">
-      <div class="media c12" data-reveal><img src="../assets/img/app_scene.jpg" alt="An owner on a sofa checking the MOVI app while MOVI rests on its dock beside a corgi" loading="lazy"></div>
-      <div class="media c12 tall" data-reveal><img src="../assets/img/app_icon.jpg" alt="MOVI app icon and home screen" loading="lazy"></div>
-      <div class="media c12 tall" data-reveal><img src="../assets/img/app_screens.jpg" alt="Six MOVI app screens: launch, today, program, report, charging, album" loading="lazy"></div>
-    </div>
-  </section>
-
-  <section class="reel" id="reel" aria-labelledby="h-reel">
-    <div class="reel__pin">
-      <div class="reel__txt">
-        <p class="reel__lab"><span>08</span><span>Reel</span></p>
-        <h2 id="h-reel" data-split="words">Twelve frames of MOVI.</h2>
-        <p class="reel__hint" data-fade>Scroll or drag to turn</p>
+  <section class="sec sec--blue sec--band" aria-label="Key numbers">
+    <div class="wrap">
+      <p class="lab">Why it matters</p>
+      <div class="grid stats">
+        <div><b data-count="15.3" data-dec="1" data-unit="%">15.3%</b><p>Share of observed time a single dog at home alone spent physically active.</p><p class="ko" lang="ko">혼자 집에 있는 반려견이 관찰 시간 중 신체 활동을 한 비율.</p></div>
+        <div><b data-count="340" data-unit="hm">5h 40m</b><p>Average time per day a dog is left indoors without its owner.</p><p class="ko" lang="ko">반려견이 하루 동안 보호자 없이 실내에 혼자 있는 평균 시간.</p></div>
+        <div><b data-count="56" data-unit="%">56%</b><p>Pets at risk of being overweight from lack of movement, according to the Association for Pet Obesity Prevention.</p><p class="ko" lang="ko">움직임 부족으로 과체중 위험이 있는 반려동물 비율 (미국 반려동물비만예방협회).</p></div>
       </div>
-      <div class="reel__stage" data-sheet="../assets/img/reel_sheet.webp" role="img" aria-label="A turning drum of twelve MOVI images: use scenes, product views, close-ups, charging dock, package and app."></div>
     </div>
   </section>
 
-  <a class="next sec" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener" data-cursor="Open Behance"><small>Full project on Behance ↗</small><b data-split="chars">More works soon</b></a>
+  <!-- 4. Closer look: numbered points on the 3/4 view (Apple "closer look") -->
+  <section class="sec wrap" id="look">
+    <div class="chap-head"><p class="lab">Closer look</p><h2 class="t2">Soft outside, solid inside.</h2><p>A soft outer skin over a solid inner structure makes MOVI feel friendly and work reliably. Press a number to see that part up close.</p><p class="kr-text" lang="ko">부드러운 외피 안에 단단한 내부 구조를 더해 친근하면서도 안정적으로 작동합니다. 번호를 누르면 그 부위를 가까이 볼 수 있습니다.</p></div>
+    <div class="look" data-tabs>
+      <div class="look__pic ph">
+        <img src="../assets/img/movi_34.jpg" alt="MOVI three-quarter view with six numbered parts" loading="lazy" width="1600" height="1600">
+        <button class="dot" type="button" data-tab="0" style="left:22.5%;top:44%" aria-label="1, face visor">1</button>
+        <button class="dot" type="button" data-tab="1" style="left:38.5%;top:40%" aria-label="2, ears">2</button>
+        <button class="dot" type="button" data-tab="2" style="left:49%;top:38.5%" aria-label="3, back pad">3</button>
+        <button class="dot" type="button" data-tab="3" style="left:70%;top:24%" aria-label="4, tail">4</button>
+        <button class="dot" type="button" data-tab="4" style="left:52%;top:62%" aria-label="5, leg joints">5</button>
+        <button class="dot" type="button" data-tab="5" style="left:44%;top:55%" aria-label="6, charging contact">6</button>
+      </div>
+      <div class="look__side">
+        <div class="look__panel" data-panel="0"><div class="ph"><img src="../assets/img/cu_visor.jpg" alt="Face visor close-up" loading="lazy" width="1024" height="672"></div><h3 class="t3"><span class="num">01</span>Face visor</h3><p>Glossy black PC, with a line of light across it.</p><p class="ko" lang="ko">광택 블랙 PC에 한 줄의 빛이 지나갑니다.</p></div>
+        <div class="look__panel" data-panel="1" hidden><div class="ph"><img src="../assets/img/cu_ear.jpg" alt="Felt ear close-up" loading="lazy" width="816" height="1024"></div><h3 class="t3"><span class="num">02</span>Ears</h3><p>Soft fabric over the head, with a grey felt panel on each ear.</p><p class="ko" lang="ko">머리를 감싼 부드러운 패브릭, 양쪽 귀에는 회색 펠트 패널.</p></div>
+        <div class="look__panel" data-panel="2" hidden><div class="ph"><img src="../assets/img/cu_back.jpg" alt="Back pad close-up" loading="lazy" width="1024" height="768"></div><h3 class="t3"><span class="num">03</span>Back pad</h3><p>A soft pad on the back, where the owner's hand lands first.</p><p class="ko" lang="ko">보호자의 손이 가장 먼저 닿는 등의 부드러운 패드.</p></div>
+        <div class="look__panel" data-panel="3" hidden><div class="ph"><img src="../assets/img/cu_tail.jpg" alt="Tail close-up" loading="lazy" width="1024" height="1024"></div><h3 class="t3"><span class="num">04</span>Tail</h3><p>Covered in the same polyester fabric as the body and head.</p><p class="ko" lang="ko">몸통, 머리와 같은 폴리에스터 패브릭으로 감쌌습니다.</p></div>
+        <div class="look__panel" data-panel="4" hidden><div class="ph"><img src="../assets/img/cu_leg.jpg" alt="Leg joint close-up" loading="lazy" width="672" height="1024"></div><h3 class="t3"><span class="num">05</span>Leg joints</h3><p>Matte ABS legs and paws, with joints in ABS and metal.</p><p class="ko" lang="ko">무광 ABS 다리와 발, ABS와 금속으로 된 관절.</p></div>
+        <div class="look__panel" data-panel="5" hidden><div class="ph"><img src="../assets/img/cu_belly.jpg" alt="Charging contact on the belly" loading="lazy" width="768" height="1024"></div><h3 class="t3"><span class="num">06</span>Charging contact</h3><p>One contact under the belly meets the centre of the dock.</p><p class="ko" lang="ko">배 아래 접점 하나가 독의 중앙과 맞닿습니다.</p></div>
+        <ol class="look__list">
+          <li><button type="button" data-tab="0">Face visor</button></li><li><button type="button" data-tab="1">Ears</button></li><li><button type="button" data-tab="2">Back pad</button></li><li><button type="button" data-tab="3">Tail</button></li><li><button type="button" data-tab="4">Leg joints</button></li><li><button type="button" data-tab="5">Charging contact</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- edge-bleeding close-up (Apple) -->
+  <section class="bleed sec--tile" aria-labelledby="h-mat">
+    <div class="bleed__txt">
+      <p class="lab">Material</p>
+      <h2 class="t2" id="h-mat">Soft neutral, warm minimalism.</h2><p class="ko" lang="ko">부드러운 뉴트럴, 따뜻한 미니멀리즘.</p>
+      <p>A felt-like fabric skin in warm beige, quiet grey joints and one black visor. Nothing on MOVI is louder than the dog it plays with.</p><p class="ko" lang="ko">따뜻한 베이지의 펠트 같은 패브릭, 차분한 회색 관절, 검은 바이저 하나. MOVI의 어떤 부분도 함께 노는 반려견보다 튀지 않습니다.</p>
+    </div>
+    <div class="bleed__pic ph"><img src="../assets/img/cu_back.jpg" alt="The fabric skin across MOVI's back, up close" loading="lazy" width="1024" height="768"></div>
+  </section>
+
+  <!-- 5. Concept: three numbered behaviour cards (aibo) -->
+  <section class="sec wrap" id="concept">
+    <div class="chap-head"><p class="lab">Concept</p><h2 class="t2">Companion, follow, reward.</h2><p>Lasting movement does not come from forced exercise. It comes from a full instinct cycle: explore by scent, chase with the body, and earn a reward. MOVI is a friendly partner the dog wants to follow.</p><p class="kr-text" lang="ko">지속 가능한 움직임은 탐색(후각) – 추적(신체) – 성취(보상)로 이어지는 본능 사이클에서 자발적으로 발생합니다.</p></div>
+    <ol class="cards">
+      <li class="card"><div class="ph"><img src="../assets/img/s_voice.jpg" alt="MOVI calling a corgi with sound across the living room" loading="lazy" width="1024" height="623"></div><p class="card__n">01</p><h3 class="t3">Call</h3><p>MOVI calls the dog with sound and gets its attention.</p><p class="ko" lang="ko">소리로 반려견을 부르고 관심을 끕니다.</p></li>
+      <li class="card"><div class="ph"><video controls playsinline preload="none" poster="../assets/img/step3.jpg" src="../assets/vid/treat_2.mp4" aria-label="MOVI leading a corgi across the room"></video></div><p class="card__n">02</p><h3 class="t3">Follow</h3><p>It leads the dog at a pace the dog can keep. Press play to watch.</p><p class="ko" lang="ko">반려견이 따라올 수 있는 속도로 이끕니다.</p></li>
+      <li class="card card--blue"><div class="ph"><img src="../assets/img/s_treat.jpg" alt="MOVI dropping treats for the corgi" loading="lazy" width="1024" height="623"></div><p class="card__n">03</p><h3 class="t3">Reward</h3><p>Each session ends with a treat, so the dog wants to start again.</p><p class="ko" lang="ko">간식으로 마무리해 다시 시작하고 싶게 만듭니다.</p></li>
+    </ol>
+  </section>
+
+  <!-- 6. Use scene: storyboard strips, the film, then a zigzag of offset pictures (B&O rhythm) -->
+  <section class="sec sec--tile" id="scene">
+    <div class="wrap">
+      <div class="chap-head"><p class="lab">Use scene</p><h2 class="t2">Call, follow, finish, reward.</h2><p>MOVI calls the dog, leads it at a pace it can keep, and ends each session with a treat. The program adapts in five steps as the dog gets fitter.</p><p class="kr-text" lang="ko">MOVI가 반려견을 부르고, 따라올 수 있는 속도로 이끌고, 간식 보상으로 마무리합니다. 5단계 프로그램이 반려견의 상태에 맞춰 조절됩니다.</p></div>
+      <div class="story">
+        <figure><figcaption><span class="num">A</span>Call<span class="ko" lang="ko">부르기</span></figcaption><div class="ph"><img src="../assets/img/s_call.jpg" alt="MOVI calling a corgi from across the living room" loading="lazy" width="1600" height="350"></div></figure>
+        <figure><figcaption><span class="num">B</span>Follow<span class="ko" lang="ko">따라오기</span></figcaption><div class="ph"><img src="../assets/img/s_follow.jpg" alt="The corgi following MOVI" loading="lazy" width="1600" height="358"></div></figure>
+        <figure><figcaption><span class="num">C</span>Finish<span class="ko" lang="ko">마무리</span></figcaption><div class="ph"><img src="../assets/img/s_finish.jpg" alt="MOVI sitting with the corgi and dropping treats" loading="lazy" width="1600" height="358"></div></figure>
+      </div>
+      <figure class="film" id="film"><div class="ph"><video controls playsinline preload="none" poster="../assets/img/mood.jpg" src="../assets/vid/treat_full.mp4" aria-label="MOVI treat story film"></video></div><figcaption>Film: MOVI treat story, 30 seconds. Press play to watch.<span class="ko" lang="ko">필름: MOVI 간식 이야기, 30초.</span></figcaption></figure>
+      <div class="zig">
+        <figure><div class="ph"><img src="../assets/img/s_detect.jpg" alt="MOVI sensing the corgi's position" loading="lazy" width="1024" height="623"></div><figcaption><b>Sense</b>MOVI finds where the dog is before it starts to move.<span class="ko" lang="ko">움직이기 전에 반려견의 위치를 먼저 찾습니다.</span></figcaption></figure>
+        <figure class="zig--r"><div class="ph"><img src="../assets/img/s_smart.jpg" alt="Hand pressing the control on MOVI's back" loading="lazy" width="1024" height="623"></div><figcaption><b>Start</b>A touch on the back is all the owner needs.<span class="ko" lang="ko">보호자는 등을 한 번 누르기만 하면 됩니다.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Dock: the page's one full ultramarine colour field (Apple colour field) -->
+  <section class="sec sec--blue dockband" id="dock">
+    <div class="wrap">
+      <div class="dockband__top">
+        <div class="dockband__txt">
+          <div class="chap-head chap-head--left"><p class="lab">Charging dock</p><h2 class="t2">Rest here, move again.</h2><p>When the battery runs low, MOVI returns to the dock by itself and lies down on the felt mat. A single contact in the centre starts charging.</p><p class="kr-text" lang="ko">배터리가 부족하면 MOVI가 스스로 독으로 돌아와 펠트 매트 위에 눕습니다. 중앙의 접점 하나로 충전이 시작됩니다.</p></div>
+          <ul class="table table--on-blue">
+            <li><span>Felt mat</span><span>A soft place for MOVI to lie down</span></li>
+            <li><span>Guide sensor</span><span>The back wall guides MOVI to the centre of the mat</span></li>
+            <li><span>Centre contact</span><span>One contact under the belly starts charging</span></li>
+            <li><span>Power</span><span>Figure-8 inlet on the back for the cable</span></li>
+          </ul>
+        </div>
+        <div class="ph dockband__pic"><img src="../assets/img/dock_movi.jpg" alt="MOVI lying on its charging dock" loading="lazy" width="1600" height="1600"></div>
+      </div>
+      <div class="dockband__row">
+        <div class="ph dockband__vid"><video controls playsinline preload="none" poster="../assets/img/dock_movi_lying.jpg" src="../assets/vid/charge_4.mp4" aria-label="MOVI returning to its dock"></video></div>
+        <div class="ph"><img src="../assets/img/dock_34.jpg" alt="Charging dock three-quarter view" loading="lazy" width="1600" height="1600"></div>
+        <div class="ph"><img src="../assets/img/dock_top.jpg" alt="Dock top view" loading="lazy" width="1600" height="1600"></div>
+        <div class="ph"><img src="../assets/img/dock_port.jpg" alt="Power inlet close-up" loading="lazy" width="1600" height="1600"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Brand and package: logo films, then "in the box" (B&O / Sonos) -->
+  <section class="sec wrap" id="brand">
+    <div class="chap-head"><p class="lab">Brand and package</p><h2 class="t2">Move + Buddy = MOVI.</h2><p>The name joins Move and Buddy: a friendly exercise partner that draws out a dog's own movement. The logo, colour and package follow the product's soft, calm form.</p><p class="kr-text" lang="ko">움직임을 뜻하는 Move와 친구를 의미하는 Buddy를 결합한 이름으로, 반려견의 자발적인 움직임을 이끄는 친근한 운동 파트너라는 의미를 담았습니다.</p></div>
+    <div class="ph brand__wide"><video controls playsinline preload="none" poster="../assets/img/logo_still.jpg" src="../assets/vid/logo_overview.mp4" aria-label="MOVI logo motion"></video></div>
+    <div class="duo duo--even">
+      <div class="ph"><video controls playsinline preload="none" poster="../assets/img/logo_build_still.jpg" src="../assets/vid/logo_build.mp4" aria-label="MOVI logo construction"></video></div>
+      <div class="ph"><video controls playsinline preload="metadata" src="../assets/vid/symbol_follow.mp4" aria-label="MOVI symbol motion"></video></div>
+    </div>
+    <div class="box">
+      <div class="ph box__pic"><img src="../assets/img/pkg_open.jpg" alt="MOVI package, open, with MOVI resting on its dock inside" loading="lazy" width="1168" height="880"></div>
+      <div class="box__txt">
+        <p class="lab">In the box</p>
+        <h3 class="t2">Opened like meeting a new friend.</h3><p class="ko" lang="ko">새 친구를 만나듯 여는 상자.</p>
+        <p class="mut">MOVI rests inside the box on its dock, with the cable and guide beside it.</p>
+        <ol class="box__list"><li>MOVI</li><li>Charging dock<span class="ko" lang="ko">충전 독</span></li><li>Power cable<span class="ko" lang="ko">전원 케이블</span></li><li>Guide<span class="ko" lang="ko">가이드</span></li></ol>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="ph"><img src="../assets/img/pkg_closed.jpg" alt="MOVI package, closed" loading="lazy" width="1168" height="880"></div>
+      <div class="ph"><img src="../assets/img/pkg_unbox.jpg" alt="Top view of the open package" loading="lazy" width="1168" height="880"></div>
+      <div class="ph"><img src="../assets/img/pkg_scene.jpg" alt="Unboxed MOVI at home" loading="lazy" width="1168" height="880"></div>
+    </div>
+  </section>
+
+  <!-- 9. App: three tabs switch one picture (Apple tabs) -->
+  <section class="sec sec--tile" id="app">
+    <div class="wrap apptabs" data-tabs>
+      <div class="apptabs__txt">
+        <div class="chap-head chap-head--left"><p class="lab">MOVI app</p><h2 class="t2">MOVI, connected to the owner.</h2><p>The app keeps the owner close while they are away: this morning's body scan, the program running now, weight change over the weeks, the battery on the dock and the photos MOVI took along the way.</p><p class="kr-text" lang="ko">보호자가 집을 비운 사이에도 MOVI 앱으로 반려견의 하루를 함께합니다.</p></div>
+        <div class="seg" role="group" aria-label="Choose a view of the app">
+          <button type="button" data-tab="0">At home</button><button type="button" data-tab="1">Home screen</button><button type="button" data-tab="2">Six screens</button>
+        </div>
+      </div>
+      <div class="apptabs__pics">
+        <div class="ph" data-panel="0"><img src="../assets/img/app_scene.jpg" alt="An owner on a sofa checking the MOVI app while MOVI rests on its dock beside a corgi" loading="lazy" width="1400" height="788"></div>
+        <div class="ph" data-panel="1" hidden><img src="../assets/img/app_icon.jpg" alt="MOVI app icon and home screen" loading="lazy" width="1400" height="870"></div>
+        <div class="ph ph--contain" data-panel="2" hidden><img src="../assets/img/app_screens.jpg" alt="Six MOVI app screens: launch, today, program, report, charging, album" loading="lazy" width="1400" height="1963"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Specs: open-on-demand rows (B&O tech specs) -->
+  <section class="sec wrap" id="specs">
+    <div class="specs">
+      <div class="chap-head chap-head--left"><p class="lab">Specs</p><h2 class="t2">The details, when you want them.</h2><p class="ko" lang="ko">필요할 때 펼쳐 보는 세부 사항.</p></div>
+      <div class="acc">
+        <details open><summary>Body materials</summary>
+          <ul class="table">
+            <li><span>Body, head, tail</span><span>Polyester fabric</span></li>
+            <li><span>Legs, paws</span><span>Matte ABS plastic</span></li>
+            <li><span>Joints, neck</span><span>ABS plastic and metal</span></li>
+            <li><span>Face visor</span><span>Glossy black PC</span></li>
+            <li><span>Inside</span><span>Plastic frame and EVA foam</span></li>
+          </ul>
+        </details>
+        <details><summary>Charging dock</summary>
+          <ul class="table">
+            <li><span>Mat</span><span>Felt</span></li>
+            <li><span>Guide</span><span>Sensor in the back wall</span></li>
+            <li><span>Charging</span><span>One centre contact</span></li>
+            <li><span>Power</span><span>Figure-8 inlet</span></li>
+          </ul>
+        </details>
+        <details><summary>Project</summary>
+          <ul class="table">
+            <li><span>Year</span><span>2026</span></li>
+            <li><span>Course</span><span>Product Communication Design</span></li>
+            <li><span>Team</span><span>Team of 2</span></li>
+            <li><span>Scope</span><span>Product, charging dock, brand, package, app</span></li>
+            <li><span>Tools</span><span>Sketching, Rhino, Blender</span></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <a class="next next--blue" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener"><p class="lab">Full presentation board, opens in a new tab</p><p class="t1">MOVI on Behance</p><p class="ko" lang="ko">비핸스에서 전체 발표 보드 보기</p></a>
 </main>
+<script src="../js/motion.js" defer></script>
 
 <footer class="foot" id="contact">
-  <h2 class="foot__big" data-split="chars">Let's make<br>something<br>that moves<span class="dot">.</span></h2>
-  <p class="foot__sub" data-fade>Open to internships and student collaborations.</p>
-  <div class="foot__row">
-    <a class="lnk foot__mail" href="mailto:ok20176z@gmail.com" data-magnet>ok20176z@gmail.com</a>
-    <nav aria-label="Contact"><a class="lnk" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Behance</a><span>•</span><a class="lnk" href="https://www.linkedin.com/in/%EC%A0%9C%EC%9D%B4-%EC%95%88-6724b240a/" target="_blank" rel="noopener">LinkedIn</a><span>•</span><a class="lnk" href="../lab/index.html">Lab</a><span>•</span><a class="lnk" href="../reel/index.html">Reel</a></nav>
-    <span class="r">© 2026 Jei An</span>
+  <div class="foot__in">
+    <div>
+      <p class="lab">Contact</p>
+      <h2 class="t1">Let's work together.</h2><p class="ko" lang="ko">함께 작업해요.</p>
+      <p style="margin-top:14px;color:var(--blue-3)">Open to internships and student collaborations. I usually reply within a day or two.</p><p class="ko" lang="ko">인턴십과 학생 협업 제안을 환영합니다. 보통 하루 이틀 안에 답장드립니다.</p>
+      <a class="lnk foot__mail" href="mailto:ok20176z@gmail.com">ok20176z@gmail.com</a>
+    </div>
+    <div class="foot__links">
+      <p class="lab">Elsewhere</p>
+      <a class="lnk" href="https://www.behance.net/gallery/259882201/MOVI_FINAL" target="_blank" rel="noopener">Behance</a>
+      <a class="lnk" href="https://www.linkedin.com/in/%EC%A0%9C%EC%9D%B4-%EC%95%88-6724b240a/" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="lab" style="margin-top:18px">On this site</p>
+      <a class="lnk" href="../works/index.html">Works</a>
+      <a class="lnk" href="../about.html">About</a>
+    </div>
   </div>
+  <span class="foot__word" aria-hidden="true">Jei An</span>
+  <div class="foot__bottom"><span>© 2026 Jei An</span><span>Industrial Design, Dong-A University, Busan</span></div>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="../js/walk.js"></script>
-<script src="../js/reel.js"></script>
-<script src="../js/site.js"></script>
 </body>
 </html>

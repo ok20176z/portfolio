@@ -610,3 +610,35 @@ h1 + .ko, h2 + .ko, h3 + .ko, .t1 + .ko, .t2 + .ko { margin-top: 10px; font-size
   .toc { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 }
 .item--how .item__pic::after { background: #fff; }
+
+/* ================= little MOVI gestures (each runs once, on an action) ================= */
+/* a) closer look: each part answers in its own way */
+.look__panel .ph { overflow: hidden; }
+.look__panel .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
+.look__panel[data-panel="0"] .ph.is-react::before { opacity: 1; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); background-size: 250% 100%; animation: sweep 1s var(--ease) forwards; }
+.look__panel[data-panel="1"] .ph.is-react img { transform-origin: 50% 100%; animation: perk .7s var(--ease); }
+.look__panel[data-panel="2"] .ph.is-react img { animation: pat .6s var(--ease); }
+.look__panel[data-panel="3"] .ph.is-react img { transform-origin: 30% 90%; animation: wag .9s ease-in-out; }
+.look__panel[data-panel="4"] .ph.is-react img { animation: hopImg .6s var(--ease); }
+.look__panel[data-panel="5"] .ph.is-react::before { opacity: 1; background: radial-gradient(circle at 50% 55%, rgba(6, 13, 170, .45), transparent 22%); animation: glow 1.2s ease-out forwards; }
+@keyframes sweep { from { background-position: 120% 0; } to { background-position: -120% 0; opacity: 0; } }
+@keyframes perk { 0% { transform: none; } 35% { transform: scale(1.06) rotate(-2deg) translateY(-6px); } 70% { transform: scale(1.03) rotate(1deg); } 100% { transform: none; } }
+@keyframes pat { 0% { transform: none; } 30% { transform: scale(.965); } 65% { transform: scale(1.01); } 100% { transform: none; } }
+@keyframes wag { 0%, 100% { transform: none; } 20% { transform: scale(1.07) rotate(2.4deg); } 40% { transform: scale(1.07) rotate(-2.2deg); } 60% { transform: scale(1.05) rotate(1.6deg); } 80% { transform: scale(1.03) rotate(-1deg); } }
+@keyframes hopImg { 0% { transform: none; } 35% { transform: scale(1.05) translateY(-12px); } 60% { transform: scale(1.02) translateY(2px); } 100% { transform: none; } }
+@keyframes glow { 0% { opacity: 0; transform: scale(.6); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+
+
+/* c) charging dock: a charge bar that fills once */
+.charge { position: absolute; left: 16px; bottom: 16px; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); font-size: 13px; line-height: 1; box-shadow: 0 6px 18px rgba(6, 8, 30, .18); }
+.charge__bar { position: relative; width: 70px; height: 6px; border-radius: 3px; background: var(--blue-3); overflow: hidden; }
+.charge__bar i { position: absolute; inset: 0; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+.charge b { font-weight: 400; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.charge.is-full .charge__lab { color: var(--blue); }
+
+/* d) footer name: letters lift like a dog's head */
+.foot__word .ltr { display: inline-block; transform-origin: 50% 90%; }
+.foot__word .sp { display: inline-block; width: .26em; }
+.foot__word .ltr.is-hop { animation: headUp .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes headUp { 0% { transform: none; } 40% { transform: translateY(-.12em) rotate(-5deg); } 70% { transform: translateY(.01em) rotate(1.5deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .look__panel .ph::before { display: none; } }

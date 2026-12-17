@@ -241,3 +241,59 @@
   addEventListener("resize", update);
   update();
 })();
+
+/* 10. Little MOVI gestures. Each one answers an action once; nothing loops on its own. */
+(() => {
+  "use strict";
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+  // a) Closer look: when a part is opened, its picture answers the way that part moves
+  //    (visor light sweeps, ears perk, back pad is patted, tail wags, leg hops, contact glows).
+  if (!calm) document.querySelectorAll(".look__panel").forEach(p => {
+    const ph = p.querySelector(".ph");
+    if (!ph) return;
+    new MutationObserver(() => { if (!p.hidden) replay(ph, "is-react"); })
+      .observe(p, { attributes: true, attributeFilter: ["hidden"] });
+    ph.addEventListener("animationend", e => { if (e.target === ph || e.pseudoElement) ph.classList.remove("is-react"); });
+  });
+
+
+  // c) Charging dock: the first time the dock photo comes into view, a charge bar fills once.
+  document.querySelectorAll(".dockband__pic").forEach(pic => {
+    const c = document.createElement("span");
+    c.className = "charge";
+    c.setAttribute("aria-hidden", "true");
+    c.innerHTML = '<span class="charge__lab">Charging</span><span class="charge__bar"><i></i></span><b>0%</b>';
+    pic.appendChild(c);
+    const lab = c.querySelector(".charge__lab"), num = c.querySelector("b"), bar = c.querySelector("i");
+    const done = () => { lab.textContent = "Charged"; num.textContent = "100%"; bar.style.transform = "scaleX(1)"; c.classList.add("is-full"); };
+    if (calm || !("IntersectionObserver" in window)) { done(); return; }
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now() + 500, T = 2200;
+      const step = now => {
+        const k = Math.min(1, Math.max(0, (now - t0) / T));
+        const v = 1 - Math.pow(1 - k, 3);
+        bar.style.transform = `scaleX(${v})`;
+        num.textContent = Math.round(v * 100) + "%";
+        if (k < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    }, { threshold: .5 });
+    io.observe(pic);
+  });
+
+  // d) Footer name: each letter lifts its head like a dog when the pointer touches it.
+  document.querySelectorAll(".foot__word").forEach(w => {
+    w.innerHTML = [...w.textContent].map(ch => ch === " " ? "<span class=\"sp\"> </span>" : `<span class="ltr">${ch}</span>`).join("");
+    if (calm) return;
+    w.querySelectorAll(".ltr").forEach(l => {
+      const hop = () => { if (!l.classList.contains("is-hop")) l.classList.add("is-hop"); };
+      l.addEventListener("pointerenter", hop);
+      l.addEventListener("click", hop);
+      l.addEventListener("animationend", () => l.classList.remove("is-hop"));
+    });
+  });
+})();

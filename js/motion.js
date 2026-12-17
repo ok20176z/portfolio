@@ -172,7 +172,7 @@
   document.addEventListener("pointerleave", () => dot.classList.remove("is-on"));
   document.addEventListener("pointerover", e => {
     const t = e.target;
-    const big = t.closest(".tile, .item, .cover, .next, video, a[href^='mailto:'], a[target='_blank']");
+    const big = t.closest("[data-cursor], .tile, .item, .cover, .next, video, a[href^='mailto:'], a[target='_blank']");
     const small = t.closest("a, button, summary, [tabindex]");
     const pic = t.closest(".ph, .item__pic");
     const word = say(big);
@@ -285,15 +285,46 @@
     io.observe(pic);
   });
 
-  // d) Footer name: each letter lifts its head like a dog when the pointer touches it.
+  // d) Footer name: each letter lifts its head like a dog.
+  //    The pointer only has to pass near a letter, and the name says hello once when it first appears,
+  //    so nobody walks past it without noticing.
   document.querySelectorAll(".foot__word").forEach(w => {
     w.innerHTML = [...w.textContent].map(ch => ch === " " ? "<span class=\"sp\"> </span>" : `<span class="ltr">${ch}</span>`).join("");
+    w.dataset.cursor = "Pet";
     if (calm) return;
-    w.querySelectorAll(".ltr").forEach(l => {
-      const hop = () => { if (!l.classList.contains("is-hop")) l.classList.add("is-hop"); };
-      l.addEventListener("pointerenter", hop);
-      l.addEventListener("click", hop);
+    const ltrs = [...w.querySelectorAll(".ltr")];
+    const hop = l => { if (!l.classList.contains("is-hop")) l.classList.add("is-hop"); };
+    ltrs.forEach(l => {
+      l.addEventListener("click", () => hop(l));
       l.addEventListener("animationend", () => l.classList.remove("is-hop"));
     });
+
+    // pass-by: a letter lifts when the pointer comes within reach of it (once per approach)
+    const near = new Set();
+    const foot = w.closest(".foot") || w;
+    foot.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const wr = w.getBoundingClientRect();
+      const reachY = wr.height * 0.6;
+      ltrs.forEach(l => {
+        const r = l.getBoundingClientRect();
+        const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+        const dy = Math.max(wr.top - e.clientY, 0, e.clientY - wr.bottom);
+        const inReach = dx < r.width * 0.25 && dy < reachY;
+        if (inReach && !near.has(l)) { near.add(l); hop(l); }
+        else if (!inReach) near.delete(l);
+      });
+    }, { passive: true });
+    foot.addEventListener("pointerleave", () => near.clear());
+
+    // hello: the first time the name scrolls into view, the letters lift one after another
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        ltrs.forEach((l, i) => setTimeout(() => hop(l), 350 + i * 110));
+      }, { threshold: .6 });
+      io.observe(w);
+    }
   });
 })();

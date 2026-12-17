@@ -505,13 +505,14 @@ figcaption { font-size: var(--t5); color: var(--ink-2); margin-top: 10px; }
 .item { display: block; text-decoration: none; color: inherit; }
 .item__pic { position: relative; aspect-ratio: 3 / 4; background: #F6F6F6; overflow: hidden; display: grid; place-items: center; }
 .item__pic img { width: 100%; height: 100%; object-fit: contain; padding: 8%; mix-blend-mode: multiply; transition: transform .9s var(--ease); }
-.item__name { margin-top: 22px; font-size: var(--t4, 18px); letter-spacing: .02em; color: #8A8A8E; transition: color .25s; }
+.item__name { margin-top: 22px; font-size: var(--t4, 18px); letter-spacing: .02em; color: #6B6A70; transition: color .25s; }
 .item:hover .item__name, .item:focus-visible .item__name { color: var(--blue); }
 .item:hover .item__pic img, .item:focus-visible .item__pic img { transform: scale(1.05); }
 .item__pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
 .item:hover .item__pic::after, .item:focus-visible .item__pic::after { transform: scaleX(1); }
-.item--soon .item__pic { background: var(--blue); color: var(--blue-3); font-size: 15px; }
-.item--soon .item__pic::after { display: none; }
+.item--how .item__pic, .item--how .item__pic:not(.item__pic--fill) { background: var(--blue); color: #fff; padding: 0 12%; text-align: left; place-items: end start; padding-bottom: 14%; }
+.item__say { font: 400 clamp(22px, 2.4vw, 32px)/1.25 var(--display); }
+.item__say .ko { display: block; margin: 12px 0 0; font-size: 14px; color: var(--blue-3); }
 @media (max-width: 600px) { .shelf { grid-template-columns: 1fr; } }
 .item__pic--fill img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
 /* product shots sit on the same pale grey as their studio backdrop, so the frame reads as one surface */
@@ -552,7 +553,7 @@ h1 + .ko, h2 + .ko, h3 + .ko, .t1 + .ko, .t2 + .ko { margin-top: 10px; font-size
 .intro .ko, .chap-head .ko { margin-left: auto; margin-right: auto; max-width: 40em; }
 .sec--blue .ko, .next--blue .ko, .foot .ko, .card--blue .ko { color: var(--blue-3); }
 .hero .ko, .cover .ko { color: rgba(255, 255, 255, .82); }
-.item__name .ko, .story figcaption .ko, .box__list .ko { display: inline; margin: 0 0 0 10px; color: #A3A3A8; }
+.item__name .ko, .story figcaption .ko, .box__list .ko { display: inline; margin: 0 0 0 10px; color: var(--ink-2); }
 .box__list .ko { color: var(--ink-2); }
 .card .ko, .look__panel .ko { margin-left: 22px; margin-right: 22px; font-size: 13px; }
 .look__panel .ko { margin-left: 0; margin-right: 0; }
@@ -595,3 +596,17 @@ h1 + .ko, h2 + .ko, h3 + .ko, .t1 + .ko, .t2 + .ko { margin-top: 10px; font-size
   .cover .ko { color: var(--ink-2); }
   .cover .btn--on-photo { color: #fff; background: var(--blue); border-color: var(--blue); }
 }
+
+/* desktop cover: one-line title kept low on the carpet, so MOVI's body stays clear */
+@media (min-width: 601px) {
+  .cover__txt { padding-bottom: clamp(20px, 2.6vw, 36px); }
+  .cover__txt .t2 { max-width: none; font-size: clamp(26px, 2.6vw, 38px); }
+  .cover__txt p { margin-top: 6px; }
+  .cover__txt .btns { margin-top: 16px; }
+  .cover::after { background: linear-gradient(to top, rgba(10, 14, 36, .62), rgba(10, 14, 36, 0) 38%); }
+}
+/* the chapter menu scrolls sideways on narrow screens: soften both ends so it reads as a scroller */
+@media (max-width: 860px) {
+  .toc { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+}
+.item--how .item__pic::after { background: #fff; }

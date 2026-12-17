@@ -560,3 +560,38 @@ h1 + .ko, h2 + .ko, h3 + .ko, .t1 + .ko, .t2 + .ko { margin-top: 10px; font-size
 .next .ko { margin-top: 6px; }
 .kr-text { font-weight: 300; word-break: keep-all; }
 .story figcaption .ko { display: block; margin: 4px 0 0 26px; }
+
+/* ================= follow dot, loupe, chapter line ================= */
+.follow { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.follow.is-on { opacity: 1; }
+.follow span { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px rgba(255, 255, 255, .9);
+  display: grid; place-items: center; color: #fff; font: 400 12px/1 var(--font); letter-spacing: .02em; white-space: nowrap; overflow: hidden; color: transparent;
+  transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .3s, color .2s, box-shadow .3s; }
+.follow.is-press span { width: 30px; height: 30px; margin: -15px 0 0 -15px; background: rgba(6, 13, 170, .12); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.follow.is-look span { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--blue), 0 0 0 1px rgba(255, 255, 255, .6); }
+.follow.is-say span { width: 68px; height: 68px; margin: -34px 0 0 -34px; color: #fff; box-shadow: none; }
+.follow.on-dark span { background: #fff; color: var(--blue); }
+.follow.on-dark.is-press span, .follow.on-dark.is-look span { background: rgba(255, 255, 255, .15); box-shadow: inset 0 0 0 1.5px #fff; }
+.follow.on-dark.is-say span { color: var(--blue); }
+
+.has-loupe { cursor: zoom-in; }
+.loupe { position: absolute; left: 0; top: 0; width: 160px; height: 160px; border-radius: 50%; pointer-events: none; z-index: 2; background-repeat: no-repeat; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--blue), 0 12px 32px rgba(6, 8, 30, .25); opacity: 0; scale: .6; transition: opacity .25s, scale .35s var(--ease); }
+.has-loupe:hover .loupe { opacity: 1; scale: 1; }
+
+.toc { position: sticky; }
+.toc__bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.toc a { position: relative; }
+.toc a[aria-current] { color: var(--ink); }
+.toc a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--blue); }
+
+/* phone: the cover photo stays whole and its words sit underneath, so nothing covers MOVI */
+@media (max-width: 600px) {
+  .cover { color: var(--ink); }
+  .cover .ph { aspect-ratio: 4 / 3; }
+  .cover::after { display: none; }
+  .cover__txt { position: static; padding: 22px 0 0; }
+  .cover__txt .lab { color: var(--ink-2) !important; opacity: 1 !important; }
+  .cover__txt .t2 { font-size: 26px; }
+  .cover .ko { color: var(--ink-2); }
+  .cover .btn--on-photo { color: #fff; background: var(--blue); border-color: var(--blue); }
+}

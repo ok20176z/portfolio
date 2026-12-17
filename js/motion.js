@@ -135,3 +135,109 @@
     });
   });
 })();
+
+/* 7. A blue dot that follows the pointer a little behind, the way a dog follows MOVI.
+   Desktop mouse only; it only moves while the pointer moves, and stops when it catches up. */
+(() => {
+  "use strict";
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dot = document.createElement("div");
+  dot.className = "follow";
+  dot.setAttribute("aria-hidden", "true");
+  dot.innerHTML = "<span></span>";
+  document.body.appendChild(dot);
+  const label = dot.firstChild;
+  let x = -100, y = -100, tx = -100, ty = -100, raf = 0;
+  const step = () => {
+    x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(step) : 0;
+  };
+  const say = el => {
+    if (!el) return "";
+    if (el.dataset.cursor) return el.dataset.cursor;
+    if (el.matches("video")) return "Play";
+    const h = el.getAttribute("href") || "";
+    if (h.startsWith("mailto:")) return "Email";
+    if (el.target === "_blank") return "Open";
+    if (el.matches(".tile, .item, .cover, .next")) return "View";
+    return "";
+  };
+  addEventListener("pointermove", e => {
+    tx = e.clientX; ty = e.clientY;
+    dot.classList.add("is-on");
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => dot.classList.remove("is-on"));
+  document.addEventListener("pointerover", e => {
+    const t = e.target;
+    const big = t.closest(".tile, .item, .cover, .next, video, a[href^='mailto:'], a[target='_blank']");
+    const small = t.closest("a, button, summary, [tabindex]");
+    const pic = t.closest(".ph, .item__pic");
+    const word = say(big);
+    label.textContent = word;
+    dot.className = "follow is-on" + (word ? " is-say" : small ? " is-press" : pic ? " is-look" : "");
+    if (t.closest(".sec--blue, .next--blue, .foot, .card--blue, .hero")) dot.classList.add("on-dark");
+  });
+})();
+
+/* 8. Material loupe: over a close-up, a round lens shows the felt and fabric at 2.5x. */
+(() => {
+  "use strict";
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll(".look__panel .ph, .bleed__pic").forEach(ph => {
+    const img = ph.querySelector("img");
+    const lens = document.createElement("div");
+    lens.className = "loupe";
+    lens.setAttribute("aria-hidden", "true");
+    ph.appendChild(lens);
+    ph.classList.add("has-loupe");
+    const Z = 2.5;
+    ph.addEventListener("pointermove", e => {
+      const r = ph.getBoundingClientRect();
+      const px = e.clientX - r.left, py = e.clientY - r.top;
+      // the picture is object-fit: cover, so map the pointer into the drawn picture
+      const s = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const w = img.naturalWidth * s, h = img.naturalHeight * s;
+      const ox = (r.width - w) / 2, oy = (r.height - h) / 2;
+      lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+      lens.style.backgroundSize = `${w * Z}px ${h * Z}px`;
+      lens.style.backgroundPosition = `${-(px - ox) * Z + 80}px ${-(py - oy) * Z + 80}px`;
+      lens.style.transform = `translate(${px - 80}px, ${py - 80}px)`;
+    });
+  });
+})();
+
+/* 9. Chapter line: a thin blue line under the in-page menu fills as you read,
+   and the chapter you are in turns dark. */
+(() => {
+  "use strict";
+  const toc = document.querySelector(".toc");
+  if (!toc) return;
+  const bar = document.createElement("span");
+  bar.className = "toc__bar";
+  bar.setAttribute("aria-hidden", "true");
+  toc.appendChild(bar);
+  const links = [...toc.querySelectorAll("a[href^='#']")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const first = secs[0], last = document.querySelector("main > :last-child");
+  let tick = 0;
+  const update = () => {
+    tick = 0;
+    const start = first.offsetTop - innerHeight * 0.3;
+    const end = last.offsetTop + last.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, (scrollY - start) / (end - start)));
+    bar.style.transform = `scaleX(${p})`;
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+    links.forEach((a, i) => {
+      if (i === cur) { a.setAttribute("aria-current", "location");
+        if (toc.scrollWidth > toc.clientWidth) toc.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" }); }
+      else a.removeAttribute("aria-current");
+    });
+  };
+  addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(update); }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
